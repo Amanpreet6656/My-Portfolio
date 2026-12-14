@@ -1,0 +1,16 @@
+{
+  "name": "Amanpreet Singh | Portfolio",
+  "short_name": "Amanpreet Singh",
+  "description": "Engineering portfolio of Amanpreet Singh, specializing in offline-first web architecture and C++17 inference engines.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
+  "icons": [
+    {
+      "src": "icon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

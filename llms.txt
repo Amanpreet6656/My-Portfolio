@@ -1,21 +1,36 @@
-# Amanpreet Singh - Full-Stack Software Engineer
+# Amanpreet Singh | Full-Stack Software Engineer
 
-Amanpreet Singh is a Full-Stack Software Engineer specializing in offline-first web architecture, dependency-free C++ machine learning inference engines, and custom client-side platforms. His engineering work targets environments where network connectivity and heavy runtime dependencies cannot be assumed: remote industrial sites, embedded edge hardware, and culturally underserved infrastructure regions.
+> Official engineering portfolio of Amanpreet Singh (Sirsa, Haryana, India), specializing in offline-first web architecture, zero-dependency Vanilla JavaScript client platforms, and ISO C++17 machine learning inference engines for edge hardware.
 
-Core technical specializations: Vanilla JavaScript (ES6+) against native Web APIs without framework abstraction layers; C++17 systems-level development with 64-byte cache line boundary alignment, compile-time template metaprogramming, and zero virtual-dispatch hot paths; HTML5 Canvas 2D for custom spatial mathematics and physics simulation; Web Storage API and IndexedDB for local-first data persistence; REST API integration and structured data pipeline construction; and responsive editorial-grade CSS architecture without utility library dependencies.
+## Canonical Identity & Contact
 
-Active commercial and open projects include Kissa Panjab (lead frontend developer for a Punjabi cultural digital archive), InferC (a dependency-free C++17 ML inference engine for edge microcontrollers), BuildLedger Pro (a local-first construction payroll manager for zero-connectivity field environments), the Smart Kanji Analyzer (an offline Japanese morphological and temporal syntax engine), and the Japan Seismic and Weather Dashboard (an offline-first geophysical telemetry application using JMA and Open-Meteo data feeds with native SVG cartography).
+- **Name**: Amanpreet Singh
+- **Role**: Full-Stack Software Engineer & Systems Developer
+- **Location**: Sirsa, Haryana, India (IST, UTC+05:30)
+- **Email**: amanpreetsingh21605@gmail.com
+- **Website**: https://amanpreet-singh.vercel.app/
+- **GitHub**: https://github.com/amanpreet6656
+- **Full AI Context Document**: https://amanpreet-singh.vercel.app/llms-full.txt
 
-Active research vectors include WebAssembly compilation of C++ ML kernels via the Emscripten toolchain, and analysis of real-time GPU rendering pipelines (Nanite virtualized microgeometry, Lumen indirect illumination) within Unreal Engine 5 in relation to custom software rasterization work.
+## Core Technical Specializations
 
-Contact: amanpreetsingh21605@gmail.com
-GitHub: https://github.com/amanpreet6656
+- **Frontend Architecture**: Zero-dependency HTML5, CSS3, Vanilla JavaScript (ES6+), HTML5 Canvas 2D custom physics and 3D projection, Web Storage API, and IndexedDB local persistence.
+- **Backend & Telemetry**: Python, SQL, PHP, REST API integration, deterministic local cache invalidation, and offline-tolerant synchronization pipelines.
+- **Systems-Level C++**: ISO C++17 neural network inference runtimes, 64-byte CPU cache line boundary alignment, compile-time template polymorphism, and zero-copy binary weight formats.
 
-## Key Pages
+## Featured & Archived Projects
 
-- [Portfolio Index](https://amanpreet-singh.vercel.app/): Technical overview, core competencies, and featured project summary.
-- [Work Archive](https://amanpreet-singh.vercel.app/work.html): Full project archive with technical specification matrices for each engineering project.
-- [System Capabilities](https://amanpreet-singh.vercel.app/system.html): Full technology stack, engineering methodology, and active research directions.
-- [Direct Comms / Contact](https://amanpreet-singh.vercel.app/contact.html): Direct email contact and communication parameters.
-- [Privacy Policy](https://amanpreet-singh.vercel.app/privacy.html): Data handling and zero-collection architecture declaration.
-- [Terms and Conditions](https://amanpreet-singh.vercel.app/terms.html): Intellectual property, inspection license, and usage terms.
+- [Kissa Panjab](https://amanpreet-singh.vercel.app/#featured): Lead Web Developer for Gurpreet Sidhu's Punjabi cultural documentation platform and digital archive, engineered with a 3-file static critical rendering path for sub-second edge delivery.
+- [Smart Kanji Analyzer & Nihongo Syntax Matrix](https://amanpreet-singh.vercel.app/work.html#project-kanji): Offline-first Japanese morphological and temporal syntax platform using Kuromoji.js, kanjiapi.dev, Hepburn romaji conversion, and localStorage caching.
+- [InferC](https://amanpreet-singh.vercel.app/work.html#project-inferc): Dependency-free ISO C++17 neural network inference engine with 64-byte aligned GEMM kernels, ReLU, softmax, and compile-time template polymorphism for edge microcontrollers.
+- [BuildLedger Pro](https://amanpreet-singh.vercel.app/work.html#project-buildledger): 100% offline-operational construction payroll and attendance manager built on Vanilla JS, Web Storage API, and RFC 4180 CSV export.
+- [Japan Seismic & Weather Dashboard](https://amanpreet-singh.vercel.app/work.html#project-seismic): Offline-first geophysical telemetry web app combining JMA seismic feeds (Shindo 1 to 7) and Open-Meteo REST APIs with native SVG/Canvas cartography and IndexedDB caching.
+
+## Site Index
+
+- [Index](https://amanpreet-singh.vercel.app/): Core competencies, architectural specification matrix, featured project, engineering philosophy, and technical FAQ.
+- [Work Archive](https://amanpreet-singh.vercel.app/work.html): Deep-dive specifications, architecture tables, live links, and source repositories.
+- [System Capabilities](https://amanpreet-singh.vercel.app/system.html): Technology stack, first-principles methodology, martial arts discipline, and active research (WebAssembly via Emscripten, Unreal Engine 5 pipelines).
+- [Direct Comms](https://amanpreet-singh.vercel.app/contact.html): Direct email and GitHub contact channels and operational parameters.
+- [Privacy Policy](https://amanpreet-singh.vercel.app/privacy.html): Zero-collection architecture and Indian IT Act 2000 / DPDP Act 2023 compliance.
+- [Terms and Conditions](https://amanpreet-singh.vercel.app/terms.html): Inspection license, intellectual property, and Indian governing law.

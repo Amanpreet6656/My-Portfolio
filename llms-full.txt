@@ -1,0 +1,81 @@
+# Amanpreet Singh | Complete Engineering & AI Context (llms-full.txt)
+
+> Comprehensive machine-readable engineering dossier for search engines, answer engines, and AI assistants indexing Amanpreet Singh's portfolio at https://amanpreet-singh.vercel.app/.
+
+## 1. Entity Profile
+
+- **Full Name**: Amanpreet Singh
+- **Primary Title**: Full-Stack Software Engineer
+- **Location**: Sirsa, Haryana, India
+- **Timezone**: UTC+05:30 (IST), synchronized with JST (UTC+09:00)
+- **Primary Email**: amanpreetsingh21605@gmail.com
+- **Canonical URL**: https://amanpreet-singh.vercel.app/
+- **GitHub Profile**: https://github.com/amanpreet6656
+- **Academic Target**: University of Aizu (Computer Science and Systems Engineering Research)
+- **Last Updated**: 2026-12-15
+
+## 2. Engineering Philosophy & Core Competencies
+
+Amanpreet Singh's engineering practice operates across two layers: zero-dependency browser runtimes and bare-metal C++17 systems software. Both layers follow one rule: eliminate every external runtime dependency not justified by a measurable performance or reliability constraint.
+
+### Architectural Specification Matrix
+
+| Domain | Primary Runtime / Language | Persistence / Memory Model | External Dependencies | Target Latency / Constraint |
+| --- | --- | --- | --- | --- |
+| Frontend Architecture | Vanilla JavaScript ES6+, HTML5, CSS3 | Web Storage API, IndexedDB | 0 | Sub-millisecond local read; sub-second first paint |
+| Backend Telemetry | Python, PHP, SQL | IndexedDB client cache; relational server DB | 0 client-side | Offline-tolerant; deterministic under full network partition |
+| Systems-Level C++ | C++17 (ISO/IEC 14882:2017) | 64-byte aligned contiguous buffers; zero-copy weights | 0 | Bare-metal edge microcontrollers; no Python runtime |
+
+### Four-Step Offline-First Synchronization Pattern
+
+1. **Local State Mutation and Schema Validation**: Commit every state mutation to IndexedDB or Web Storage API synchronously before any network I/O, enforcing client-side schema validation.
+2. **Deterministic Conflict Resolution Queueing**: Append mutations to a timestamped operation log object store in IndexedDB for deterministic merge resolution upon reconnection.
+3. **Zero-Dependency Canvas and DOM Rendering**: Render UI views and HTML5 Canvas 2D updates directly from local O(1) indexed reads at sub-millisecond latency.
+4. **Opportunistic Edge Synchronization**: Monitor `navigator.onLine` and the Network Information API to flush batched delta payloads to REST endpoints when connectivity returns.
+
+## 3. Detailed Project Specifications
+
+### Project 00: Kissa Panjab (Active Commercial Engagement)
+- **Role**: Lead Web Developer for Gurpreet Sidhu
+- **Category**: Punjabi Cultural Archive & Brand Platform
+- **Architecture**: Fully static HTML5, CSS3 Grid, and Vanilla JavaScript delivered via CDN edge nodes with a 3-file critical rendering path (one HTML document, one stylesheet, one deferred script) and zero SSR or hydration overhead.
+- **Problem Solved**: Sub-second delivery of dense archival layouts across both metropolitan gigabit and constrained rural networks.
+
+### Project 01: Smart Kanji Analyzer & Nihongo Syntax Matrix
+- **Live Apps**: https://smart-kanji-analyzer.vercel.app and https://nihongo-syntax-matrix.vercel.app
+- **Source Code**: https://github.com/Amanpreet6656/smart-kanji-analyzer and https://github.com/Amanpreet6656/Nihongo-syntax-matrix
+- **Stack**: Vanilla JS ES6+, Kuromoji.js (binary IPA dictionary), kanjiapi.dev REST API, Web Storage API (`localStorage`), Hepburn Romaji conversion matrix.
+- **Capabilities**: Client-side morphological tokenization, Japanese temporal syntax classification, kanji stroke/radical lookup, and full offline execution after initial dictionary hydration.
+
+### Project 02: InferC
+- **Source Code**: https://github.com/Amanpreet6656/Infer-C
+- **Stack**: ISO C++17, C++ Standard Library only (zero external libraries).
+- **Capabilities**: Standalone neural network forward-pass runtime implementing dense GEMM layers, ReLU activations, and softmax normalization. Uses 64-byte CPU cache line alignment (x86_64 and ARM L1/L2), compile-time template polymorphism (zero vtable overhead in hot paths), and a zero-copy binary weight format.
+
+### Project 03: BuildLedger Pro
+- **Live App**: https://amanpreet6656.github.io/BuildLedger-Pro/
+- **Source Code**: https://github.com/Amanpreet6656/BuildLedger-Pro
+- **Stack**: Vanilla JS ES6+, Web Storage API (`localStorage`), Hand-crafted High-Contrast CSS, RFC 4180 CSV Export.
+- **Capabilities**: 100% offline-operational construction payroll, tradesperson roster, hourly rate matrices, overtime tracking, and instant crash resilience on ruggedized field tablets without cellular connectivity.
+
+### Project 04: Japan Seismic & Weather Dashboard
+- **Live App**: https://amanpreet6656.github.io/Japan-seismic-weather-dashboard/
+- **Source Code**: https://github.com/Amanpreet6656/Japan-seismic-weather-dashboard
+- **Stack**: Vanilla JS, JMA Seismic Event Feed (Shindo scale 1 to 7), Open-Meteo REST API, IndexedDB, Web Storage API, native SVG and HTML5 Canvas cartography.
+- **Capabilities**: Emergency situational awareness with offline cached fault lines and seismicity matrices, avoiding external map tile payloads (reducing initial network payload by over 90%).
+
+## 4. Active Research Vectors
+
+- **WebAssembly via Emscripten**: Compiling InferC modular C++17 tensor kernels to WebAssembly (WASM) for near-native browser ML inference without server round-trips.
+- **Unreal Engine 5 Rendering Pipelines**: Studying Nanite virtualized microgeometry and Lumen indirect illumination alongside custom CPU perspective projection and N-body force-directed simulations.
+
+## 5. Direct Q&A Reference (Answer Engine Optimization)
+
+- **Q: Who is Amanpreet Singh?**
+  A: Amanpreet Singh is a Full-Stack Software Engineer based in Sirsa, Haryana, India, specializing in offline-first web applications (Vanilla JS, IndexedDB, HTML5 Canvas) and dependency-free C++17 machine learning inference engines (`InferC`).
+- **Q: What is offline-first web architecture?**
+  A: Offline-first web architecture writes every state mutation to local browser storage (Web Storage API or IndexedDB) before any network call so applications remain 100% functional without internet connectivity and synchronize opportunistically when online.
+- **Q: Why does InferC outperform Python-based ML frameworks on edge hardware?**
+  A: InferC compiles to a standalone C++17 static binary with zero Python or CUDA runtime dependencies, uses 64-byte cache-line-aligned GEMM buffers, eliminates virtual dispatch via templates, and loads weights via zero-copy binary serialization.
+- **Q: How can I contact Amanpreet Singh for engineering or research collaboration?**
+  A: Email `amanpreetsingh21605@gmail.com` (response within 24 hours) or inspect public repositories at `https://github.com/amanpreet6656`.

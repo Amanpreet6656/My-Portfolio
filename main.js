@@ -1,18 +1,31 @@
 /**
- * Amanpreet Singh | Portfolio Application Engine
+ * Amanpreet Singh | Editorial Systems Portfolio Engine
  *
- * Core subsystems:
- * - ThemeController: Dark/light mode persistence via localStorage
- * - NavigationController: Active route tracking and mobile overlay
- * - TextScramble: Character-by-character glyph decode reveal
- * - AntiGravityCanvas: Coulomb repulsion, Hooke springs, and elastic boundary collision
- * - ScrollScatterEngine: Randomized multi-directional spatial vectors via GSAP power3.out
- * - PageLoadChoreography: Entrance coordination
+ * Subsystems:
+ * - ThemeController: Dark/light mode persistence and pulse feedback
+ * - NavigationController: Active route state and accessible mobile drawer
+ * - ScrollProgressController: Top viewport reading progress indicator
+ * - Horizon3DEngine: Custom 3D geodesic sphere projection + scroll-linked Z-axis depth dive
+ * - IntroPrologueEngine: Split-monolith typography + circular iris bloom linked to scroll
+ * - SectionRevealEngine: Mask wipes, hairline draws, and scroll-scrubbed process timeline
+ * - WorkFilterController: Instant category filtering on work.html
+ * - MicroInteractions: Smooth FAQ accordion, live IST/JST clock, and email copy confirmation
  */
 
 'use strict';
 
-// Theme controller: dark/light mode state and persistence
+const prefersReducedMotion = () =>
+  Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function triggerPulse(el) {
+  if (!el || prefersReducedMotion()) return;
+  el.classList.remove('is-pulsing');
+  void el.offsetWidth;
+  el.classList.add('is-pulsing');
+  setTimeout(() => el.classList.remove('is-pulsing'), 380);
+}
+
+// Theme controller: dark/light mode persistence
 const ThemeController = (() => {
   const STORAGE_KEY = 'portfolio-theme-v6';
 
@@ -22,9 +35,7 @@ const ThemeController = (() => {
     applyTheme(theme);
 
     const btn = document.getElementById('theme-toggle');
-    if (btn) {
-      btn.addEventListener('click', toggle);
-    }
+    if (btn) btn.addEventListener('click', toggle);
   }
 
   function toggle() {
@@ -32,56 +43,56 @@ const ThemeController = (() => {
     const next = current === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     localStorage.setItem(STORAGE_KEY, next);
-
-    const btn = document.getElementById('theme-toggle');
-    if (btn) {
-      btn.style.borderColor = 'var(--accent)';
-      setTimeout(() => {
-        btn.style.borderColor = '';
-      }, 180);
-    }
+    triggerPulse(document.getElementById('theme-toggle'));
   }
 
   function applyTheme(theme) {
     if (document.body.dataset.page === 'legal') return;
-
     document.documentElement.setAttribute('data-theme', theme);
     const label = document.getElementById('theme-label');
-    if (label) {
-      label.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
-    }
+    if (label) label.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
   }
 
   return { init };
 })();
 
-// Navigation controller: active route tracking and mobile overlay
+// Navigation controller: active route tracking and mobile drawer
 const NavigationController = (() => {
   function init() {
     const menuBtn = document.getElementById('nav-menu-toggle');
     const overlay = document.getElementById('mobile-nav-overlay');
 
+    const closeMenu = () => {
+      if (!menuBtn || !overlay) return;
+      menuBtn.classList.remove('active');
+      overlay.classList.remove('active');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
     if (menuBtn && overlay) {
+      menuBtn.setAttribute('aria-expanded', 'false');
       menuBtn.addEventListener('click', () => {
-        menuBtn.classList.toggle('active');
-        overlay.classList.toggle('active');
-        document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        const isOpen = !overlay.classList.contains('active');
+        menuBtn.classList.toggle('active', isOpen);
+        overlay.classList.toggle('active', isOpen);
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
-      overlay.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          menuBtn.classList.remove('active');
-          overlay.classList.remove('active');
-          document.body.style.overflow = '';
-        });
+      overlay.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) closeMenu();
       });
     }
 
-    // Determine current active navigation route
     const rawPath = window.location.pathname.split('/').pop() || 'index.html';
-    const currentPath = (rawPath === '' || rawPath === '/') ? 'index.html' : rawPath;
+    const currentPath = rawPath === '' || rawPath === '/' ? 'index.html' : rawPath;
 
-    document.querySelectorAll('.nav-link').forEach(link => {
+    document.querySelectorAll('.nav-link').forEach((link) => {
       const href = link.getAttribute('href');
       if (href === currentPath) {
         link.classList.add('active');
@@ -94,604 +105,413 @@ const NavigationController = (() => {
   return { init };
 })();
 
-// Text scramble reveal engine: character-by-character decode animation
-class TextScramble {
-  constructor(el) {
-    this.el = el;
-    this.chars = '!<>-_/[]{}~=+*^?#_0123456789ABCDEF';
-    this.update = this.update.bind(this);
-  }
+// Top reading progress indicator
+const ScrollProgressController = (() => {
+  let fillEl = null;
+  let ticking = false;
 
-  setText(newText) {
-    const oldText = this.el.innerText || '';
-    const length = Math.max(oldText.length, newText.length);
-    const promise = new Promise((resolve) => this.resolve = resolve);
-    this.queue = [];
-
-    for (let i = 0; i < length; i++) {
-      const from = oldText[i] || '';
-      const to = newText[i] || '';
-      const start = Math.floor(Math.random() * 15);
-      const end = start + Math.floor(Math.random() * 15) + 8;
-      this.queue.push({ from, to, start, end, char: '' });
-    }
-
-    cancelAnimationFrame(this.frameRequest);
-    this.frame = 0;
-    this.update();
-    return promise;
-  }
-
-  update() {
-    let output = '';
-    let complete = 0;
-
-    for (let i = 0, n = this.queue.length; i < n; i++) {
-      let { from, to, start, end, char } = this.queue[i];
-
-      if (this.frame >= end) {
-        complete++;
-        output += to;
-      } else if (this.frame >= start) {
-        if (!char || Math.random() < 0.3) {
-          char = this.chars[Math.floor(Math.random() * this.chars.length)];
-          this.queue[i].char = char;
-        }
-        output += `<span class="scramble-char">${char}</span>`;
-      } else {
-        output += from;
-      }
-    }
-
-    this.el.innerHTML = output;
-
-    if (complete === this.queue.length) {
-      this.resolve();
-    } else {
-      this.frameRequest = requestAnimationFrame(this.update);
-      this.frame++;
-    }
-  }
-}
-
-// Anti-gravity canvas physics engine: Coulomb repulsion, Hooke springs, and boundary collisions
-const AntiGravityCanvas = (() => {
-  const COULOMB_K = 6500;         // Electrostatic repulsion constant (k_e)
-  const SPRING_K = 0.032;         // Hooke's spring stiffness (k_s)
-  const DAMPING = 0.91;           // Kinematic damping factor
-  const MOUSE_RADIUS = 210;       // Interaction threshold radius (px)
-  const RESTITUTION = 0.78;       // Boundary elastic bounce restitution
-  const CONNECTION_RADIUS = 135;  // Proximity edge threshold (px)
-  const NODE_SIZE = 3.5;          // Half-width of square node (px)
-  const SOFT_MARGIN = 24;         // Buffer zone for soft boundary braking
-  const FLOAT_AMP = 3.5;          // Amplitude of ambient zero-gravity orbital float (px)
-  const FLOAT_SPEED = 0.0016;     // Angular velocity for smooth ambient drift loop
-
-  let canvas, ctx;
-  let nodes = [];
-  let mouseX = -9999;
-  let mouseY = -9999;
-  let mouseActive = false;
-  let animFrameId = null;
-  let currentTheme = 'dark';
-  let resizeTimeout = null;
-  let isRunning = false;
-  let simTime = 0;
-
-  function createNodes() {
-    nodes = [];
-    const w = canvas.width;
-    const h = canvas.height;
-    if (w <= 0 || h <= 0) return;
-
-    const spacing = Math.max(70, Math.min(100, Math.sqrt((w * h) / 130)));
-    const margin = 40;
-
-    const startX = margin;
-    const endX = w - margin;
-    const startY = margin;
-    const endY = h - margin;
-
-    for (let x = startX; x <= endX; x += spacing) {
-      for (let y = startY; y <= endY; y += spacing) {
-        const anchorX = Math.max(margin, Math.min(endX, x + (Math.random() - 0.5) * (spacing * 0.45)));
-        const anchorY = Math.max(margin, Math.min(endY, y + (Math.random() - 0.5) * (spacing * 0.45)));
-
-        nodes.push({
-          x: anchorX,
-          y: anchorY,
-          anchorX: anchorX,
-          anchorY: anchorY,
-          vx: 0,
-          vy: 0,
-          mass: 1.0 + Math.random() * 0.3
-        });
-      }
-    }
-  }
-
-  function resetPointer() {
-    mouseActive = false;
-    mouseX = -9999;
-    mouseY = -9999;
+  function update() {
+    ticking = false;
+    if (!fillEl) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    fillEl.style.transform = `scaleX(${ratio})`;
   }
 
   function init() {
-    canvas = document.getElementById('hero-canvas');
+    fillEl = document.querySelector('.scroll-progress-fill');
+    if (!fillEl) return;
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  return { init };
+})();
+
+// Custom 3D Organic Topographic Spline Terrain & Curl-Ribbon Engine (zero basic shapes)
+const KineticTerrainEngine = (() => {
+  let canvas;
+  let ctx;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let isRunning = false;
+  let rafId = null;
+
+  let rows = 16;
+  let cols = 34;
+  let time = 0;
+  let scrollProgress = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let pointerEnergy = 0;
+  let themePrimary = '224, 109, 68';
+  let themeSecondary = '218, 224, 236';
+
+  function syncThemeColors() {
+    const styles = getComputedStyle(document.documentElement);
+    themePrimary = styles.getPropertyValue('--canvas-primary').trim() || '224, 109, 68';
+    themeSecondary = styles.getPropertyValue('--canvas-secondary').trim() || '218, 224, 236';
+  }
+
+  function setProgress(p) {
+    scrollProgress = Math.max(0, Math.min(1, p));
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function resize() {
+    if (!canvas || !canvas.parentElement) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.parentElement.getBoundingClientRect();
+    width = Math.max(1, Math.floor(rect.width));
+    height = Math.max(1, Math.floor(rect.height));
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const isMobile = width <= 640;
+    rows = isMobile ? 11 : 16;
+    cols = isMobile ? 24 : 34;
+  }
+
+  function renderFrame() {
+    if (!isRunning) return;
+
+    ctx.clearRect(0, 0, width, height);
+    time += 0.015;
+    pointerEnergy *= 0.96;
+
+    const cx = width * 0.5;
+    const cy = height * 0.54;
+    const focal = Math.min(width, height) * 0.72;
+
+    // Blend smoothly: Act 1 terrain wave -> Act 2 curl-ribbon vortex -> Act 3 calm horizon
+    const vortexIn = smoothstep(0.18, 0.45, scrollProgress);
+    const vortexOut = 1 - smoothstep(0.68, 0.94, scrollProgress);
+    const vortexWeight = vortexIn * vortexOut;
+    const settleWeight = smoothstep(0.72, 1.0, scrollProgress);
+
+    for (let r = 0; r < rows; r++) {
+      const vNorm = rows > 1 ? r / (rows - 1) : 0.5;
+      const v = vNorm * 2 - 1; // -1 (near) to +1 (far)
+      const isHighlight = r === Math.floor(rows * 0.45) || r === Math.floor(rows * 0.7);
+
+      const pts = new Array(cols);
+
+      for (let c = 0; c < cols; c++) {
+        const uNorm = cols > 1 ? c / (cols - 1) : 0.5;
+        const u = uNorm * 2 - 1; // -1 (left) to +1 (right)
+
+        // Interactive cursor wave crest
+        const dx = u - pointerX;
+        const dy = v - pointerY;
+        const distSq = dx * dx + dy * dy;
+        const ripple = pointerEnergy * Math.exp(-distSq * 4.5) * Math.sin(Math.sqrt(distSq) * 9 - time * 3.5) * 0.24;
+
+        // 1. Multi-octave topographic ridge wave
+        const waveY =
+          0.22 * Math.sin(u * 2.9 + time) * Math.cos(v * 2.1 - time * 0.65) +
+          0.1 * Math.sin(u * 5.2 - time * 1.15 + v * 1.8) +
+          ripple;
+
+        const terrainX = u * (1.55 + settleWeight * 0.45);
+        const terrainY = 0.22 + v * 0.16 + waveY * (1 - settleWeight * 0.45);
+        const terrainZ = 1.75 + v * 0.85 + settleWeight * 0.35;
+
+        // 2. Flowing organic curl-ribbon filaments (Act 2)
+        const twist = u * 2.4 + v * 1.6 + time * 0.55 + scrollProgress * 4.2;
+        const radius = 0.36 + 0.52 * vNorm + 0.16 * Math.sin(u * 2.7 - time * 0.8);
+        const curlX = Math.sin(twist) * radius * 1.38;
+        const curlY = u * 0.52 + 0.34 * Math.cos(twist * 1.4 + v * 2.2);
+        const curlZ = 1.72 + Math.cos(twist) * radius * 0.62;
+
+        // Interpolate smoothly between terrain and curl vortex
+        const x3d = terrainX + (curlX - terrainX) * vortexWeight;
+        const y3d = terrainY + (curlY - terrainY) * vortexWeight;
+        const z3d = Math.max(0.55, terrainZ + (curlZ - terrainZ) * vortexWeight);
+
+        pts[c] = {
+          x: cx + (x3d / z3d) * focal,
+          y: cy + (y3d / z3d) * focal
+        };
+      }
+
+      const depthAlpha = (0.14 + (1 - vNorm) * 0.26) * (1 - settleWeight * 0.42);
+      ctx.strokeStyle = isHighlight
+        ? `rgba(${themePrimary}, ${Math.min(0.65, depthAlpha * 1.75)})`
+        : `rgba(${themeSecondary}, ${depthAlpha})`;
+      ctx.lineWidth = isHighlight ? 1.5 : 1.05;
+
+      // Draw continuous smooth quadratic spline curve
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let c = 1; c < cols - 1; c++) {
+        const midX = (pts[c].x + pts[c + 1].x) * 0.5;
+        const midY = (pts[c].y + pts[c + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pts[c].x, pts[c].y, midX, midY);
+      }
+      ctx.lineTo(pts[cols - 1].x, pts[cols - 1].y);
+      ctx.stroke();
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function start() {
+    if (isRunning) return;
+    isRunning = true;
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function stop() {
+    isRunning = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function init() {
+    canvas = document.getElementById('horizon-canvas');
     if (!canvas) return;
 
     ctx = canvas.getContext('2d');
-    resizeImmediate();
+    syncThemeColors();
+    resize();
 
-    // Window resize & orientation change handlers
-    window.addEventListener('resize', onWindowResize);
-    window.addEventListener('orientationchange', () => {
-      setTimeout(resizeImmediate, 100);
-    });
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+        pointerEnergy = 1;
+      },
+      { passive: true }
+    );
 
-    // Mouse Tracking with bounded active detection
-    window.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
+    canvas.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length > 0) {
+          pointerX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+          pointerY = (e.touches[0].clientY / window.innerHeight) * 2 - 1;
+          pointerEnergy = 1;
+        }
+      },
+      { passive: true }
+    );
 
-      // Interaction window matches canvas viewport coordinates with safety buffer
-      const inBounds = (
-        e.clientX >= rect.left - 40 &&
-        e.clientX <= rect.right + 40 &&
-        e.clientY >= rect.top - 40 &&
-        e.clientY <= rect.bottom + 40
-      );
-
-      if (inBounds) {
-        mouseX = (e.clientX - rect.left) * dpr;
-        mouseY = (e.clientY - rect.top) * dpr;
-        mouseActive = true;
-      } else {
-        resetPointer();
-      }
-    });
-
-    // Window blur & document leave: reset pointer coordinates immediately
-    // to prevent stuck repulsion fields from ghost pointer coordinates
-    document.addEventListener('mouseleave', resetPointer);
-    window.addEventListener('blur', resetPointer);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        resetPointer();
-      }
-    });
-
-    // Touch Handling for Mobile devices
-    canvas.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 0) {
-        const touch = e.touches[0];
-        const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        mouseX = (touch.clientX - rect.left) * dpr;
-        mouseY = (touch.clientY - rect.top) * dpr;
-        mouseActive = true;
-      }
-    }, { passive: true });
-
-    canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        const touch = e.touches[0];
-        const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        mouseX = (touch.clientX - rect.left) * dpr;
-        mouseY = (touch.clientY - rect.top) * dpr;
-        mouseActive = true;
-      }
-    }, { passive: true });
-
-    // Touch release listeners attached to window to catch finger lift-off outside canvas
-    window.addEventListener('touchend', resetPointer);
-    window.addEventListener('touchcancel', resetPointer);
-
-    // Theme Mutation Observer
-    const observer = new MutationObserver(() => {
-      currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-    });
+    const observer = new MutationObserver(syncThemeColors);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
 
-    // IntersectionObserver halts simulation loop when hero canvas scrolls out of view,
-    // conserving CPU cycles and preventing uncleaned frame execution
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            startLoop();
-          } else {
-            resetPointer();
-            stopLoop();
-          }
-        });
-      }, { threshold: 0.05 });
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) start();
+            else stop();
+          });
+        },
+        { threshold: 0.02 }
+      );
       io.observe(canvas);
     } else {
-      startLoop();
+      start();
     }
   }
 
-  function startLoop() {
-    if (!isRunning) {
-      isRunning = true;
-      if (animFrameId) cancelAnimationFrame(animFrameId);
-      animFrameId = requestAnimationFrame(tick);
-    }
-  }
-
-  function stopLoop() {
-    isRunning = false;
-    if (animFrameId) {
-      cancelAnimationFrame(animFrameId);
-      animFrameId = null;
-    }
-  }
-
-  /**
-   * Sets canvas resolution to exact device pixels and scales existing
-   * coordinates proportionally so nodes never stretch or distort.
-   */
-  function resizeImmediate() {
-    if (!canvas || !canvas.parentElement) return;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.parentElement.getBoundingClientRect();
-
-    const newWidth = Math.floor(rect.width * dpr);
-    const newHeight = Math.floor(rect.height * dpr);
-
-    if (newWidth <= 0 || newHeight <= 0) return;
-    if (canvas.width === newWidth && canvas.height === newHeight) return;
-
-    const oldWidth = canvas.width;
-    const oldHeight = canvas.height;
-
-    canvas.width = newWidth;
-    canvas.height = newHeight;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-
-    if (nodes.length === 0 || oldWidth <= 0 || oldHeight <= 0) {
-      createNodes();
-    } else {
-      const scaleX = newWidth / oldWidth;
-      const scaleY = newHeight / oldHeight;
-      const rMin = NODE_SIZE;
-
-      for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-        node.anchorX = Math.max(30, Math.min(newWidth - 30, node.anchorX * scaleX));
-        node.anchorY = Math.max(30, Math.min(newHeight - 30, node.anchorY * scaleY));
-        node.x = Math.max(rMin, Math.min(newWidth - rMin, node.x * scaleX));
-        node.y = Math.max(rMin, Math.min(newHeight - rMin, node.y * scaleY));
-        node.vx = 0;
-        node.vy = 0;
-      }
-    }
-  }
-
-  function onWindowResize() {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      resizeImmediate();
-    }, 60);
-  }
-
-  function simulate() {
-    const w = canvas.width;
-    const h = canvas.height;
-    const dt = 1.0;
-    const rMin = NODE_SIZE;
-    simTime += 1.0;
-
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-      let fx = 0;
-      let fy = 0;
-
-      // Ambient harmonic zero-gravity drift loop: keeps particles continuously in motion,
-      // preventing the grid from freezing into a dead static state when idle.
-      const phase = (node.anchorX * 0.011) + (node.anchorY * 0.013);
-      const floatTargetX = node.anchorX + Math.sin(simTime * FLOAT_SPEED + phase) * FLOAT_AMP;
-      const floatTargetY = node.anchorY + Math.cos(simTime * (FLOAT_SPEED * 0.85) + phase) * FLOAT_AMP;
-
-      // 1. Hooke's Elastic Spring Restoration to dynamic floating anchor
-      fx += -SPRING_K * (node.x - floatTargetX);
-      fy += -SPRING_K * (node.y - floatTargetY);
-
-      // 2. Coulomb Anti-Gravity Repulsion from Pointer
-      if (mouseActive) {
-        const dx = node.x - mouseX;
-        const dy = node.y - mouseY;
-        const distSq = dx * dx + dy * dy;
-        const threshSq = MOUSE_RADIUS * MOUSE_RADIUS;
-
-        if (distSq < threshSq) {
-          // Softened gravitational potential eliminates singularity at distSq = 0
-          const softenedDistSq = distSq + 256.0;
-          const dist = Math.sqrt(softenedDistSq);
-          const forceMag = COULOMB_K / softenedDistSq;
-          fx += (dx / dist) * forceMag;
-          fy += (dy / dist) * forceMag;
-        }
-      }
-
-      // 3. Soft Boundary Deceleration Buffer
-      if (node.x < SOFT_MARGIN) {
-        fx += (SOFT_MARGIN - node.x) * 0.14;
-      } else if (node.x > w - SOFT_MARGIN) {
-        fx -= (node.x - (w - SOFT_MARGIN)) * 0.14;
-      }
-
-      if (node.y < SOFT_MARGIN) {
-        fy += (SOFT_MARGIN - node.y) * 0.14;
-      } else if (node.y > h - SOFT_MARGIN) {
-        fy -= (node.y - (h - SOFT_MARGIN)) * 0.14;
-      }
-
-      // 4. Numerical Integration (Euler-Cromer)
-      const ax = fx / node.mass;
-      const ay = fy / node.mass;
-
-      node.vx = (node.vx + ax * dt) * DAMPING;
-      node.vy = (node.vy + ay * dt) * DAMPING;
-
-      node.x += node.vx * dt;
-      node.y += node.vy * dt;
-
-      // 5. Elastic boundary bounce with separation impulse to prevent sticky wall trapping
-      if (node.x < rMin) {
-        node.x = rMin;
-        node.vx = Math.max(Math.abs(node.vx) * RESTITUTION, 0.4);
-      } else if (node.x > w - rMin) {
-        node.x = w - rMin;
-        node.vx = -Math.max(Math.abs(node.vx) * RESTITUTION, 0.4);
-      }
-
-      if (node.y < rMin) {
-        node.y = rMin;
-        node.vy = Math.max(Math.abs(node.vy) * RESTITUTION, 0.4);
-      } else if (node.y > h - rMin) {
-        node.y = h - rMin;
-        node.vy = -Math.max(Math.abs(node.vy) * RESTITUTION, 0.4);
-      }
-    }
-  }
-
-  function render() {
-    const w = canvas.width;
-    const h = canvas.height;
-
-    ctx.clearRect(0, 0, w, h);
-
-    const connRadSq = CONNECTION_RADIUS * CONNECTION_RADIUS;
-
-    // Draw Spring Connection Edges
-    ctx.lineWidth = 1;
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const distSq = dx * dx + dy * dy;
-
-        if (distSq < connRadSq) {
-          const dist = Math.sqrt(distSq);
-          const alpha = (1.0 - dist / CONNECTION_RADIUS);
-
-          if (currentTheme === 'dark') {
-            ctx.strokeStyle = `rgba(250, 250, 250, ${alpha * 0.08})`;
-          } else {
-            ctx.strokeStyle = `rgba(17, 17, 17, ${alpha * 0.06})`;
-          }
-
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw Geometric Square Nodes (Strict 90-degree corners, zero stretching)
-    if (currentTheme === 'dark') {
-      ctx.fillStyle = 'rgba(250, 250, 250, 0.35)';
-    } else {
-      ctx.fillStyle = 'rgba(17, 17, 17, 0.28)';
-    }
-
-    const s = NODE_SIZE;
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-      ctx.fillRect(node.x - s, node.y - s, s * 2, s * 2);
-    }
-  }
-
-  function tick() {
-    if (!isRunning) return;
-    simulate();
-    render();
-    animFrameId = requestAnimationFrame(tick);
-  }
-
-  return { init, resizeImmediate, resetPointer, stopLoop };
+  return { init, setProgress };
 })();
 
-// Scroll scatter engine: multi-directional entrance vectors via GSAP power3.out
-const ScrollScatterEngine = (() => {
-  function isAboveTheFold(el) {
-    if (!el) return false;
-    const rect = el.getBoundingClientRect();
-    const vpHeight = window.innerHeight || document.documentElement.clientHeight;
-    return rect.top < vpHeight;
+// Extended 3-Act Intro Sequence + Liquid Sine-Wave Curtain Reveal
+const IntroPrologueEngine = (() => {
+  function buildWavePolygon(waveT) {
+    if (waveT <= 0) return 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)';
+    if (waveT >= 1) return 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+
+    const baseY = 106 - waveT * 116;
+    const amp = Math.sin(waveT * Math.PI) * 9.5;
+    const points = [];
+    const steps = 10;
+
+    for (let i = 0; i <= steps; i++) {
+      const xPct = (i / steps) * 100;
+      const yPct = Math.max(
+        0,
+        Math.min(100, baseY + Math.sin((i / steps) * Math.PI * 2.4 + waveT * 5.2) * amp)
+      );
+      points.push(`${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`);
+    }
+    points.push('100% 100%', '0% 100%');
+    return `polygon(${points.join(', ')})`;
   }
 
-  /**
-   * Generates a constrained directional entrance vector for each card.
-   * Displaces elements within a controlled 60px - 110px range to prevent
-   * mobile viewport overflow while preserving the dynamic spatial snap.
-   */
-  function getRandomVector() {
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 60 + Math.random() * 50; // 60px - 110px displacement
-    return {
-      x: Math.round(Math.cos(angle) * distance),
-      y: Math.round(Math.sin(angle) * distance * 0.75 + 15) // Subtle bottom bias
-    };
+  function dismissImmediately(introStage, heroIris) {
+    if (introStage) {
+      introStage.classList.add('is-dismissed');
+      introStage.style.display = 'none';
+    }
+    if (heroIris) {
+      heroIris.style.opacity = '1';
+      heroIris.style.transform = 'none';
+      heroIris.style.clipPath = 'none';
+    }
+    KineticTerrainEngine.setProgress(1);
   }
 
   function init() {
-    // Accessibility check: immediately expose all content if user requested reduced motion
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.scatter-item, .scatter-text').forEach(el => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
+    const shell = document.getElementById('horizon-shell');
+    const introStage = document.getElementById('intro-stage');
+    const heroIris = document.getElementById('hero-iris-layer');
+    if (!shell || !introStage || !heroIris) return;
+
+    if (prefersReducedMotion() || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      dismissImmediately(introStage, heroIris);
       return;
     }
 
-    if (typeof gsap === 'undefined') {
-      document.querySelectorAll('.scatter-item, .scatter-text').forEach(el => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
-      return;
-    }
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    KineticTerrainEngine.setProgress(0);
 
-    const hasScrollTrigger = typeof ScrollTrigger !== 'undefined';
-    if (hasScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-    }
+    // Phase A: Initial Load Entrance
+    gsap
+      .timeline({ defaults: { ease: 'power4.out' } })
+      .from('.intro-top-meta', { y: -12, opacity: 0, duration: 0.55 }, 0.1)
+      .from('.intro-gate-word', { yPercent: 115, duration: 0.85, stagger: 0.12 }, 0.15)
+      .from('.intro-subtitle-center', { y: 16, opacity: 0, duration: 0.6 }, 0.42)
+      .from('.intro-bottom-dock', { y: 16, opacity: 0, duration: 0.5 }, 0.55);
 
-    // 1. Process Grid Container Sections (.scatter-section)
-    document.querySelectorAll('.scatter-section').forEach(section => {
-      const items = Array.from(section.querySelectorAll('.scatter-item'));
-      if (items.length === 0) return;
-
-      const aboveFold = isAboveTheFold(section);
-
-      if (aboveFold || !hasScrollTrigger) {
-        // ABOVE THE FOLD: Animate immediately from random directions
-        gsap.fromTo(items,
-          {
-            x: () => getRandomVector().x,
-            y: () => getRandomVector().y,
-            opacity: 0
-          },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.05, // Precise 0.05s stagger constraint
-            ease: 'power3.out', // Smooth power3.out snap without stutter
-            force3D: true, // Hardware-accelerated translate3d
-            overwrite: 'auto', // Cleanly reconcile any competing or duplicate tweens
-            clearProps: 'transform,opacity',
-            onComplete: () => {
-              // Ensure all inline styles are completely purged when entrance animation finishes
-              gsap.set(items, { clearProps: 'transform,opacity', opacity: 1, x: 0, y: 0 });
-            }
-          }
-        );
-      } else {
-        // BELOW THE FOLD: Trigger once when entering viewport
-        gsap.fromTo(items,
-          {
-            x: () => getRandomVector().x,
-            y: () => getRandomVector().y,
-            opacity: 0
-          },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.05,
-            ease: 'power3.out',
-            force3D: true,
-            overwrite: 'auto',
-            clearProps: 'transform,opacity',
-            onComplete: () => {
-              gsap.set(items, { clearProps: 'transform,opacity', opacity: 1, x: 0, y: 0 });
-            },
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 88%',
-              once: true, // Execute once: continuous smooth motion without stick
-              toggleActions: 'play none none none'
-            }
-          }
-        );
-      }
+    gsap.set(heroIris, {
+      opacity: 0,
+      scale: 0.96,
+      pointerEvents: 'none',
+      clipPath: buildWavePolygon(0)
     });
 
-    // 2. Process Text Blocks and Technical Descriptions (.scatter-text)
-    // Exclude any element that already possesses .scatter-item to avoid conflicting dual GSAP tweens
-    const textBlocks = Array.from(document.querySelectorAll('.scatter-text')).filter(
-      block => !block.classList.contains('scatter-item')
+    const wordTop = document.querySelector('.intro-gate-word-top');
+    const wordBottom = document.querySelector('.intro-gate-word-bottom');
+    const introSub = document.querySelector('.intro-subtitle-center');
+    const introMeta = document.querySelector('.intro-top-meta');
+    const introDock = document.querySelector('.intro-bottom-dock');
+    const beatA = document.getElementById('intro-beat-a');
+    const beatB = document.getElementById('intro-beat-b');
+    const chapterItems = document.querySelectorAll('.intro-chapter-item');
+    const heroItems = heroIris.querySelectorAll(
+      '.hero-eyebrow, .hero-title, .hero-role, .hero-sub, .hero-actions, .hero-portrait-card'
     );
 
-    textBlocks.forEach(block => {
-      const aboveFold = isAboveTheFold(block);
+    if (beatA) gsap.set(beatA, { y: 34, opacity: 0, filter: 'blur(6px)' });
+    if (beatB) gsap.set(beatB, { y: 34, opacity: 0, filter: 'blur(6px)' });
+    if (heroItems.length > 0) gsap.set(heroItems, { y: 22, opacity: 0.25 });
 
-      if (aboveFold || !hasScrollTrigger) {
-        gsap.fromTo(block,
-          {
-            y: 30,
-            opacity: 0
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.60,
-            ease: 'power3.out',
-            force3D: true,
-            overwrite: 'auto',
-            clearProps: 'transform,opacity',
-            onComplete: () => {
-              gsap.set(block, { clearProps: 'transform,opacity', opacity: 1, y: 0 });
-            }
+    // Phase B: Extended 3-Act Scroll Journey
+    const scrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: shell,
+        start: 'top top',
+        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 768 ? 1.8 : 2.45))}`,
+        pin: true,
+        scrub: 0.7,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          KineticTerrainEngine.setProgress(p);
+
+          // Update active chapter indicator
+          const activeChap = p < 0.34 ? '1' : p < 0.72 ? '2' : '3';
+          chapterItems.forEach((item) => {
+            item.classList.toggle('is-active', item.getAttribute('data-chapter') === activeChap);
+          });
+
+          // Liquid wave polygon sweep during Act 3 (0.70 -> 0.96)
+          const waveT = Math.max(0, Math.min(1, (p - 0.7) / 0.26));
+          heroIris.style.opacity = waveT > 0 ? String(Math.min(1, waveT * 2.5)) : '0';
+          heroIris.style.clipPath = p >= 0.97 ? 'none' : buildWavePolygon(waveT);
+          heroIris.style.pointerEvents = p >= 0.85 ? 'auto' : 'none';
+
+          if (p >= 0.92) {
+            introStage.classList.add('is-dismissed');
+            introStage.style.visibility = 'hidden';
+          } else {
+            introStage.classList.remove('is-dismissed');
+            introStage.style.visibility = 'visible';
           }
-        );
-      } else {
-        gsap.fromTo(block,
-          {
-            y: 30,
-            opacity: 0
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.60,
-            ease: 'power3.out',
-            force3D: true,
-            overwrite: 'auto',
-            clearProps: 'transform,opacity',
-            onComplete: () => {
-              gsap.set(block, { clearProps: 'transform,opacity', opacity: 1, y: 0 });
-            },
-            scrollTrigger: {
-              trigger: block,
-              start: 'top 92%',
-              once: true,
-              toggleActions: 'play none none none'
-            }
-          }
-        );
+        }
       }
     });
 
-    // Refresh ScrollTrigger once fonts and layout finalize
-    if (hasScrollTrigger) {
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          ScrollTrigger.refresh();
-        });
-      }
-      window.addEventListener('load', () => {
-        ScrollTrigger.refresh();
+    // Act 1 exit (0.0 -> 0.26)
+    if (wordTop) {
+      scrollTl.to(wordTop, { xPercent: -18, y: -42, opacity: 0, filter: 'blur(4px)', ease: 'power2.inOut', duration: 0.26 }, 0);
+    }
+    if (wordBottom) {
+      scrollTl.to(wordBottom, { xPercent: 18, y: 42, opacity: 0, filter: 'blur(4px)', ease: 'power2.inOut', duration: 0.26 }, 0);
+    }
+    if (introSub) {
+      scrollTl.to(introSub, { y: 16, opacity: 0, duration: 0.18 }, 0);
+    }
+
+    // Act 2 Beat A: Bare-Metal C++17 (0.24 -> 0.52)
+    if (beatA) {
+      scrollTl
+        .to(beatA, { y: 0, opacity: 1, filter: 'blur(0px)', ease: 'power3.out', duration: 0.12 }, 0.24)
+        .to(beatA, { y: -32, opacity: 0, filter: 'blur(6px)', ease: 'power2.in', duration: 0.1 }, 0.44);
+    }
+
+    // Act 2 Beat B: Offline-First Web (0.48 -> 0.74)
+    if (beatB) {
+      scrollTl
+        .to(beatB, { y: 0, opacity: 1, filter: 'blur(0px)', ease: 'power3.out', duration: 0.12 }, 0.48)
+        .to(beatB, { y: -32, opacity: 0, filter: 'blur(6px)', ease: 'power2.in', duration: 0.1 }, 0.66);
+    }
+
+    // Clear intro header/dock smoothly before wave sweep
+    if (introMeta || introDock) {
+      scrollTl.to([introMeta, introDock].filter(Boolean), { opacity: 0, duration: 0.12 }, 0.68);
+    }
+
+    // Act 3 Hero settle behind rising wave curtain (0.72 -> 1.0)
+    scrollTl.to(heroIris, { scale: 1, ease: 'power2.out', duration: 0.28 }, 0.72);
+
+    if (heroItems.length > 0) {
+      scrollTl.to(
+        heroItems,
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.02,
+          ease: 'power3.out',
+          duration: 0.16
+        },
+        0.74
+      );
+    }
+
+    const skipBtn = document.getElementById('skip-intro-btn');
+    if (skipBtn && scrollTl.scrollTrigger) {
+      skipBtn.addEventListener('click', () => {
+        triggerPulse(skipBtn);
+        window.scrollTo({ top: scrollTl.scrollTrigger.end, behavior: 'smooth' });
       });
     }
   }
@@ -699,88 +519,341 @@ const ScrollScatterEngine = (() => {
   return { init };
 })();
 
-// Page load choreography and text scramble initialization
+// Section reveal engine: mask wipes, dividers, and scroll-scrubbed process timeline
+const SectionRevealEngine = (() => {
+  function isAboveTheFold(el) {
+    if (!el) return false;
+    const rect = el.getBoundingClientRect();
+    const vpHeight = window.innerHeight || document.documentElement.clientHeight;
+    return rect.top < vpHeight * 0.95;
+  }
+
+  function exposeAll() {
+    document.querySelectorAll('.scatter-item, .scatter-text').forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      el.style.clipPath = 'none';
+    });
+    const rail = document.querySelector('.timeline-rail-fill');
+    if (rail) rail.style.transform = 'scaleY(1)';
+  }
+
+  function init() {
+    if (prefersReducedMotion() || typeof gsap === 'undefined') {
+      exposeAll();
+      return;
+    }
+
+    const hasScrollTrigger = typeof ScrollTrigger !== 'undefined';
+    if (hasScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
+    }
+
+    document.querySelectorAll('.scatter-section').forEach((section) => {
+      const items = Array.from(section.querySelectorAll('.scatter-item'));
+      if (items.length === 0) return;
+
+      const aboveFold = isAboveTheFold(section);
+      const toVars = {
+        y: 0,
+        opacity: 1,
+        clipPath: 'inset(0% 0% 0% 0% round 8px)',
+        duration: 0.65,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity,clipPath'
+      };
+
+      if (!aboveFold && hasScrollTrigger) {
+        toVars.scrollTrigger = { trigger: section, start: 'top 86%', once: true };
+      }
+
+      gsap.fromTo(
+        items,
+        { y: 24, opacity: 0, clipPath: 'inset(0% 0% 10% 0% round 8px)' },
+        toVars
+      );
+    });
+
+    const textBlocks = Array.from(document.querySelectorAll('.scatter-text')).filter(
+      (block) => !block.classList.contains('scatter-item')
+    );
+
+    textBlocks.forEach((block) => {
+      const aboveFold = isAboveTheFold(block);
+      const toVars = { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' };
+      if (!aboveFold && hasScrollTrigger) {
+        toVars.scrollTrigger = { trigger: block, start: 'top 90%', once: true };
+      }
+      gsap.fromTo(block, { y: 18, opacity: 0 }, toVars);
+    });
+
+    if (hasScrollTrigger) {
+      document.querySelectorAll('.divider-full').forEach((divider) => {
+        gsap.fromTo(
+          divider,
+          { scaleX: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            duration: 0.68,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: divider, start: 'top 94%', once: true }
+          }
+        );
+      });
+
+      const timelineWrap = document.querySelector('.timeline-wrap');
+      const timelineFill = document.querySelector('.timeline-rail-fill');
+      if (timelineWrap && timelineFill) {
+        gsap.fromTo(
+          timelineFill,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: timelineWrap,
+              start: 'top 72%',
+              end: 'bottom 68%',
+              scrub: 0.4
+            }
+          }
+        );
+      }
+
+      document.querySelectorAll('.arch-table tbody tr, .howto-steps li, .methodology-card, .dossier-row').forEach((row, idx) => {
+        gsap.fromTo(
+          row,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.48,
+            delay: (idx % 4) * 0.05,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: row, start: 'top 92%', once: true }
+          }
+        );
+      });
+
+      document.querySelectorAll('.svg-draw-path').forEach((path) => {
+        if (typeof path.getTotalLength !== 'function') return;
+        const len = Math.ceil(path.getTotalLength());
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          duration: 1.05,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: path, start: 'top 88%', once: true }
+        });
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+      }
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    }
+  }
+
+  return { init };
+})();
+
+// Work archive category filters
+const WorkFilterController = (() => {
+  function init() {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.project-section');
+    if (buttons.length === 0 || sections.length === 0) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        triggerPulse(btn);
+
+        const visible = [];
+        sections.forEach((sec) => {
+          const cats = (sec.getAttribute('data-category') || '').split(' ');
+          const match = filter === 'all' || cats.includes(filter);
+          sec.classList.toggle('is-hidden', !match);
+          if (match) visible.push(sec);
+        });
+
+        if (!prefersReducedMotion() && typeof gsap !== 'undefined' && visible.length > 0) {
+          gsap.fromTo(
+            visible,
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.36, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      });
+    });
+  }
+
+  return { init };
+})();
+
+// Page load choreography for subpages
 const PageLoadChoreography = (() => {
   function init() {
-    // 1. Initialize High-Tech Text Scramble on H1 Headers
-    const mainHeader = document.querySelector('.hero-title, .page-header-title');
-    if (mainHeader) {
-      const originalText = mainHeader.innerText.trim();
-      const scrambler = new TextScramble(mainHeader);
-      // Brief delay to synchronize with page entrance
-      setTimeout(() => {
-        scrambler.setText(originalText);
-      }, 120);
+    if (prefersReducedMotion()) return;
+    const page = document.body.dataset.page;
+    if (page === 'index' || page === 'legal') return;
+
+    if (typeof gsap !== 'undefined') {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.subpage-kicker', { y: 10, opacity: 0, duration: 0.4 }, 0.05)
+        .from('.page-header-title', { yPercent: 110, duration: 0.68, ease: 'power4.out' }, 0.1)
+        .from('.page-header-sub, .subpage-metrics, .filter-bar', {
+          y: 16,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.08,
+          clearProps: 'transform,opacity'
+        }, 0.22);
     }
+  }
 
-    // 2. Anime.js Global Navigation Entrance
-    if (typeof anime !== 'undefined') {
-      anime({
-        targets: '.nav-brand',
-        opacity: [0, 1],
-        translateY: [-10, 0],
-        duration: 260,
-        easing: 'easeOutQuad',
-        delay: 30
+  return { init };
+})();
+
+// FAQ accordion, email copy, live IST/JST clocks, and tactile pulses
+const MicroInteractions = (() => {
+  function initFaqAccordion() {
+    document.querySelectorAll('.faq-item').forEach((details) => {
+      const summary = details.querySelector('.faq-question');
+      const answer = details.querySelector('.faq-answer');
+      if (!summary || !answer) return;
+
+      summary.addEventListener('click', (e) => {
+        if (prefersReducedMotion()) return;
+        e.preventDefault();
+
+        if (details.open) {
+          const anim = answer.animate(
+            [
+              { opacity: 1, transform: 'translateY(0)' },
+              { opacity: 0, transform: 'translateY(-4px)' }
+            ],
+            { duration: 170, easing: 'ease-out' }
+          );
+          anim.onfinish = () => {
+            details.open = false;
+          };
+        } else {
+          details.open = true;
+          answer.animate(
+            [
+              { opacity: 0, transform: 'translateY(-6px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
       });
+    });
+  }
 
-      anime({
-        targets: '.nav-link',
-        opacity: [0, 1],
-        translateY: [-10, 0],
-        delay: anime.stagger(40, { start: 80 }),
-        duration: 220,
-        easing: 'easeOutQuad'
+  function initCopyEmail() {
+    const copyBtns = document.querySelectorAll('#copy-email-btn, [data-copy-email]');
+    if (copyBtns.length === 0) return;
+
+    copyBtns.forEach((copyBtn) => {
+      const labelEl = copyBtn.querySelector('.copy-email-label');
+      const defaultLabel = labelEl ? labelEl.textContent : 'Copy Email';
+      const email = copyBtn.getAttribute('data-email') || 'amanpreetsingh21605@gmail.com';
+      let resetTimer = null;
+
+      copyBtn.addEventListener('click', async () => {
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          }
+        } catch (_) {
+          copied = false;
+        }
+
+        if (!copied) {
+          try {
+            const tmp = document.createElement('textarea');
+            tmp.value = email;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(tmp);
+          } catch (_) {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          triggerPulse(copyBtn);
+          if (labelEl) {
+            labelEl.textContent = 'Email Copied';
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              labelEl.textContent = defaultLabel;
+            }, 2200);
+          }
+        } else {
+          window.location.href = `mailto:${email}`;
+        }
       });
+    });
+  }
 
-      anime({
-        targets: '.btn-theme',
-        opacity: [0, 1],
-        duration: 240,
-        easing: 'easeOutQuad',
-        delay: 200
-      });
+  function initLiveClocks() {
+    const istEl = document.getElementById('clock-ist');
+    const jstEl = document.getElementById('clock-jst');
+    if (!istEl && !jstEl) return;
 
-      const page = document.body.dataset.page;
-
-      if (page === 'index') {
-        anime({
-          targets: '.hero-role',
-          opacity: [0, 1],
-          translateY: [20, 0],
-          duration: 400,
-          easing: 'easeOutCubic',
-          delay: 260
-        });
-
-        anime({
-          targets: '.hero-sub',
-          opacity: [0, 1],
-          translateY: [16, 0],
-          duration: 360,
-          easing: 'easeOutCubic',
-          delay: 360
-        });
-
-        anime({
-          targets: '.hero-actions',
-          opacity: [0, 1],
-          translateY: [14, 0],
-          duration: 340,
-          easing: 'easeOutCubic',
-          delay: 440
-        });
-      } else if (page !== 'legal') {
-        anime({
-          targets: '.page-header-sub',
-          opacity: [0, 1],
-          translateY: [12, 0],
-          duration: 340,
-          easing: 'easeOutQuad',
-          delay: 240
+    const update = () => {
+      const now = new Date();
+      if (istEl) {
+        istEl.textContent = now.toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
         });
       }
-    }
+      if (jstEl) {
+        jstEl.textContent = now.toLocaleTimeString('en-JP', {
+          timeZone: 'Asia/Tokyo',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+      }
+    };
+
+    update();
+    setInterval(update, 30000);
+  }
+
+  function initInteractivePulses() {
+    document.querySelectorAll('.btn-primary, .btn-secondary, .featured-link, .nav-cta').forEach((el) => {
+      el.addEventListener('click', () => triggerPulse(el));
+    });
+  }
+
+  function init() {
+    initFaqAccordion();
+    initCopyEmail();
+    initLiveClocks();
+    initInteractivePulses();
   }
 
   return { init };
@@ -790,15 +863,17 @@ const PageLoadChoreography = (() => {
 document.addEventListener('DOMContentLoaded', () => {
   ThemeController.init();
   NavigationController.init();
+  ScrollProgressController.init();
   PageLoadChoreography.init();
+  WorkFilterController.init();
+  MicroInteractions.init();
 
-  const page = document.body.dataset.page;
-
-  if (page === 'index') {
-    AntiGravityCanvas.init();
+  if (document.body.dataset.page === 'index') {
+    KineticTerrainEngine.init();
+    IntroPrologueEngine.init();
   }
 
-  if (page !== 'legal') {
-    ScrollScatterEngine.init();
+  if (document.body.dataset.page !== 'legal') {
+    SectionRevealEngine.init();
   }
 });

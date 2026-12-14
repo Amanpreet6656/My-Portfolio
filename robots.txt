@@ -1,7 +1,39 @@
 User-agent: *
 Allow: /
 
+# Major search and AI retrieval crawlers explicitly permitted
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://amanpreet-singh.vercel.app/sitemap.xml
 
-# LLM-readable machine context file (llmstxt.org standard)
-# https://amanpreet-singh.vercel.app/llms.txt
+# LLM-readable machine context files (llmstxt.org standard)
+# Summary: https://amanpreet-singh.vercel.app/llms.txt
+# Complete specification: https://amanpreet-singh.vercel.app/llms-full.txt
