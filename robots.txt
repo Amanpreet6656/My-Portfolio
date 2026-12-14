@@ -32,6 +32,12 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
 Sitemap: https://amanpreet-singh.vercel.app/sitemap.xml
 
 # LLM-readable machine context files (llmstxt.org standard)

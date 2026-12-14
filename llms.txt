@@ -1,36 +1,39 @@
-# Amanpreet Singh | Full-Stack Software Engineer
+# Amanpreet Singh (@amanpreet6656) | Software Developer, Sirsa, India
 
-> Official engineering portfolio of Amanpreet Singh (Sirsa, Haryana, India), specializing in offline-first web architecture, zero-dependency Vanilla JavaScript client platforms, and ISO C++17 machine learning inference engines for edge hardware.
+> Official engineering portfolio of Amanpreet Singh (GitHub: amanpreet6656, aliases: Amanpreet, Amanpreet Sirsa, Amanpreet Developer), a software developer based in Sirsa, Haryana, India, and prospective applicant to the University of Aizu ICT Global Program. Specializing in dependency-free ISO C++17 neural network inference (`Infer-C`) and offline-capable Vanilla JavaScript applications.
 
 ## Canonical Identity & Contact
 
-- **Name**: Amanpreet Singh
-- **Role**: Full-Stack Software Engineer & Systems Developer
-- **Location**: Sirsa, Haryana, India (IST, UTC+05:30)
+- **Full Name**: Amanpreet Singh
+- **Known Aliases / Search Entities**: Amanpreet, Amanpreet Sirsa, Amanpreet Developer, amanpreet6656, Amanpreet6656
+- **Role**: Software Developer (C++17 Systems & Offline-Capable Client Web Architecture)
+- **Location**: Sirsa, Haryana, India (IST, UTC+05:30; synchronized with JST, UTC+09:00)
+- **Academic Goal**: Prospective Applicant, University of Aizu (ICT Global All-English Program)
 - **Email**: amanpreetsingh21605@gmail.com
-- **Website**: https://amanpreet-singh.vercel.app/
-- **GitHub**: https://github.com/amanpreet6656
+- **Canonical Website**: https://amanpreet-singh.vercel.app/
+- **GitHub Profile**: https://github.com/Amanpreet6656 (`@amanpreet6656`)
 - **Full AI Context Document**: https://amanpreet-singh.vercel.app/llms-full.txt
 
 ## Core Technical Specializations
 
-- **Frontend Architecture**: Zero-dependency HTML5, CSS3, Vanilla JavaScript (ES6+), HTML5 Canvas 2D custom physics and 3D projection, Web Storage API, and IndexedDB local persistence.
-- **Backend & Telemetry**: Python, SQL, PHP, REST API integration, deterministic local cache invalidation, and offline-tolerant synchronization pipelines.
-- **Systems-Level C++**: ISO C++17 neural network inference runtimes, 64-byte CPU cache line boundary alignment, compile-time template polymorphism, and zero-copy binary weight formats.
+- **Client Web Architecture**: Semantic HTML5, CSS3 Grid & Custom Properties, Vanilla JavaScript (ES6+), HTML5 Canvas 2D custom 3D projection & physics, and Web Storage API (`localStorage`) without SPA framework dependencies.
+- **Telemetry & Linguistic Tools**: REST & WebSocket integration (USGS GeoJSON, Open-Meteo `jma_seamless`, Wolfx EEW, `kanjiapi.dev`) with `AbortController` timeouts, deterministic fallback datasets, Leaflet 1.9.4 GIS mapping, and Python 3 export utilities.
+- **Systems-Level C++17**: Header-only neural network forward-pass kernels (`Infer-C`) using contiguous row-major `std::vector<float>`, `i-k-j` loop interchange with 4-way K-unrolling, `__restrict__` runtime aliasing safeguards, RAII, and `g++`/`clang++` AddressSanitizer + UndefinedBehaviorSanitizer CI.
 
-## Featured & Archived Projects
+## Public & Client Projects
 
-- [Kissa Panjab](https://amanpreet-singh.vercel.app/#featured): Lead Web Developer for Gurpreet Sidhu's Punjabi cultural documentation platform and digital archive, engineered with a 3-file static critical rendering path for sub-second edge delivery.
-- [Smart Kanji Analyzer & Nihongo Syntax Matrix](https://amanpreet-singh.vercel.app/work.html#project-kanji): Offline-first Japanese morphological and temporal syntax platform using Kuromoji.js, kanjiapi.dev, Hepburn romaji conversion, and localStorage caching.
-- [InferC](https://amanpreet-singh.vercel.app/work.html#project-inferc): Dependency-free ISO C++17 neural network inference engine with 64-byte aligned GEMM kernels, ReLU, softmax, and compile-time template polymorphism for edge microcontrollers.
-- [BuildLedger Pro](https://amanpreet-singh.vercel.app/work.html#project-buildledger): 100% offline-operational construction payroll and attendance manager built on Vanilla JS, Web Storage API, and RFC 4180 CSV export.
-- [Japan Seismic & Weather Dashboard](https://amanpreet-singh.vercel.app/work.html#project-seismic): Offline-first geophysical telemetry web app combining JMA seismic feeds (Shindo 1 to 7) and Open-Meteo REST APIs with native SVG/Canvas cartography and IndexedDB caching.
+- [Infer-C](https://github.com/Amanpreet6656/Infer-C): Header-only ISO C++17 feed-forward neural network inference library with STL-only dependencies, `i-k-j` GEMM optimization, validated `INFC` binary weights, and ASan/UBSan CI.
+- [Smart Kanji Analyzer](https://github.com/Amanpreet6656/smart-kanji-analyzer) ([Live](https://smart-kanji-analyzer.vercel.app)): Client-side Unicode CJK ideograph extractor backed by `kanjiapi.dev`, local caching, offline fallback entries, and pub-sub JLPT flashcards.
+- [Nihongo Syntax Matrix](https://github.com/Amanpreet6656/Nihongo-syntax-matrix) ([Live](https://nihongo-syntax-matrix.vercel.app)): Deterministic offline-capable Japanese verb conjugation, *onbin* phonology, Hepburn romaji, and calendar grammar explorer with Node.js verification tests.
+- [BuildLedger Pro](https://github.com/Amanpreet6656/BuildLedger-Pro) ([Live](https://amanpreet6656.github.io/BuildLedger-Pro/)): Bilingual (English/Hindi) offline-capable construction payroll and attendance tracker persisted in `localStorage` with quoted RFC 4180 CSV export.
+- [Japan Seismic & Weather Dashboard](https://github.com/Amanpreet6656/Japan-seismic-weather-dashboard) ([Live](https://amanpreet6656.github.io/Japan-seismic-weather-dashboard/)): Client-side USGS GeoJSON, Open-Meteo `jma_seamless`, Wolfx EEW, Midorikawa (1999) Shindo attenuation, MOE WBGT estimation, and Leaflet 1.9.4 dashboard.
+- [Kissa Panjab](https://amanpreet-singh.vercel.app/#featured): Multi-page Punjabi cultural archive and digital platform for Gurpreet Sidhu (private repository) built with semantic HTML5, modular CSS, Vanilla JS, and Supabase Edge Functions.
 
 ## Site Index
 
-- [Index](https://amanpreet-singh.vercel.app/): Core competencies, architectural specification matrix, featured project, engineering philosophy, and technical FAQ.
-- [Work Archive](https://amanpreet-singh.vercel.app/work.html): Deep-dive specifications, architecture tables, live links, and source repositories.
-- [System Capabilities](https://amanpreet-singh.vercel.app/system.html): Technology stack, first-principles methodology, martial arts discipline, and active research (WebAssembly via Emscripten, Unreal Engine 5 pipelines).
-- [Direct Comms](https://amanpreet-singh.vercel.app/contact.html): Direct email and GitHub contact channels and operational parameters.
-- [Privacy Policy](https://amanpreet-singh.vercel.app/privacy.html): Zero-collection architecture and Indian IT Act 2000 / DPDP Act 2023 compliance.
-- [Terms and Conditions](https://amanpreet-singh.vercel.app/terms.html): Inspection license, intellectual property, and Indian governing law.
+- [Index](https://amanpreet-singh.vercel.app/): Overview, core competencies, specification matrix, featured project, engineering workflow, and technical FAQ.
+- [Work Archive](https://amanpreet-singh.vercel.app/work.html): Public repository deep dives, technical specification grids, live app URLs, and category filtering.
+- [System Capabilities](https://amanpreet-singh.vercel.app/system.html): Verified stack, engineering principles, martial arts discipline, and current learning vectors.
+- [Direct Comms](https://amanpreet-singh.vercel.app/contact.html): Direct email, GitHub (`amanpreet6656`), live IST/JST timezone display, and profile dossier.
+- [Privacy Policy](https://amanpreet-singh.vercel.app/privacy.html): Zero-collection architecture compliant with Indian IT Act 2000 and DPDP Act 2023.
+- [Terms and Conditions](https://amanpreet-singh.vercel.app/terms.html): Evaluation license, intellectual property, and Indian governing law.

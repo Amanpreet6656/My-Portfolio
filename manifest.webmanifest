@@ -1,16 +1,36 @@
 {
-  "name": "Amanpreet Singh | Portfolio",
+  "id": "/",
+  "name": "Amanpreet Singh (@amanpreet6656) | Software Developer",
   "short_name": "Amanpreet Singh",
-  "description": "Engineering portfolio of Amanpreet Singh, specializing in offline-first web architecture and C++17 inference engines.",
+  "description": "Engineering portfolio of Amanpreet Singh (amanpreet6656), Sirsa, Haryana, India: dependency-free C++17 systems (Infer-C) and offline-capable Vanilla JavaScript applications.",
+  "lang": "en",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0D11",
+  "background_color": "#080A0F",
   "theme_color": "#0B0D11",
+  "categories": ["developer", "portfolio", "technology"],
   "icons": [
     {
       "src": "icon.ico",
       "sizes": "48x48",
       "type": "image/x-icon"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Work Archive",
+      "url": "/work.html",
+      "description": "Inspect Infer-C, Nihongo Syntax Matrix, Smart Kanji Analyzer, and BuildLedger Pro"
+    },
+    {
+      "name": "System Capabilities",
+      "url": "/system.html",
+      "description": "View verified technical stack and engineering methodology"
+    },
+    {
+      "name": "Direct Comms",
+      "url": "/contact.html",
+      "description": "Contact Amanpreet Singh or open GitHub (@amanpreet6656)"
     }
   ]
 }

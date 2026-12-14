@@ -1,81 +1,93 @@
-# Amanpreet Singh | Complete Engineering & AI Context (llms-full.txt)
+# Amanpreet Singh (@amanpreet6656) | Complete Engineering & AI Context (llms-full.txt)
 
-> Comprehensive machine-readable engineering dossier for search engines, answer engines, and AI assistants indexing Amanpreet Singh's portfolio at https://amanpreet-singh.vercel.app/.
+> Comprehensive machine-readable engineering dossier for search engines, answer engines, and generative AI platforms indexing Amanpreet Singh's portfolio at https://amanpreet-singh.vercel.app/.
 
-## 1. Entity Profile
+## 1. Entity Profile & Identifiers
 
 - **Full Name**: Amanpreet Singh
-- **Primary Title**: Full-Stack Software Engineer
-- **Location**: Sirsa, Haryana, India
-- **Timezone**: UTC+05:30 (IST), synchronized with JST (UTC+09:00)
+- **Entity Aliases**: Amanpreet, Amanpreet Sirsa, Amanpreet Developer, amanpreet6656, Amanpreet6656, Amanpreet Singh Software Developer
+- **Primary Title**: Software Developer (C++17 Systems & Offline-Capable Client Web Architecture)
+- **Geographic Location**: Sirsa, Haryana, India (Coordinates: 29.5321 N, 75.0318 E)
+- **Timezone**: IST (UTC+05:30), synchronized with JST (UTC+09:00) for academic communication
+- **Academic Goal**: Prospective Applicant to the University of Aizu (ICT Global All-English Undergraduate Program)
+- **Languages**: English, Hindi, Punjabi, Japanese (computing & grammar tooling)
 - **Primary Email**: amanpreetsingh21605@gmail.com
-- **Canonical URL**: https://amanpreet-singh.vercel.app/
-- **GitHub Profile**: https://github.com/amanpreet6656
-- **Academic Target**: University of Aizu (Computer Science and Systems Engineering Research)
+- **Canonical Website**: https://amanpreet-singh.vercel.app/
+- **GitHub Profile**: https://github.com/Amanpreet6656 (`@amanpreet6656`)
 - **Last Updated**: 2026-12-15
 
-## 2. Engineering Philosophy & Core Competencies
+## 2. Engineering Principles & Verified Stack
 
-Amanpreet Singh's engineering practice operates across two layers: zero-dependency browser runtimes and bare-metal C++17 systems software. Both layers follow one rule: eliminate every external runtime dependency not justified by a measurable performance or reliability constraint.
+Amanpreet Singh's public repositories demonstrate two engineering priorities: dependency-free ISO C++17 systems software (`Infer-C`) and responsive, offline-capable Vanilla JavaScript applications that avoid heavy SPA framework runtimes.
 
 ### Architectural Specification Matrix
 
-| Domain | Primary Runtime / Language | Persistence / Memory Model | External Dependencies | Target Latency / Constraint |
+| Domain | Primary Runtime / Language | Persistence / Memory Model | External Libraries | Verification & Constraints |
 | --- | --- | --- | --- | --- |
-| Frontend Architecture | Vanilla JavaScript ES6+, HTML5, CSS3 | Web Storage API, IndexedDB | 0 | Sub-millisecond local read; sub-second first paint |
-| Backend Telemetry | Python, PHP, SQL | IndexedDB client cache; relational server DB | 0 client-side | Offline-tolerant; deterministic under full network partition |
-| Systems-Level C++ | C++17 (ISO/IEC 14882:2017) | 64-byte aligned contiguous buffers; zero-copy weights | 0 | Bare-metal edge microcontrollers; no Python runtime |
+| Client Web Architecture | Vanilla JavaScript ES6+, HTML5, CSS3 | Web Storage API (`localStorage`) | GSAP, Anime.js, Tailwind CDN (project-specific) | Responsive layout, zero SPA framework runtime |
+| Telemetry & Linguistic Tools | JavaScript ES6+, Python 3 | In-memory Map cache, `localStorage` state | Leaflet 1.9.4 (mapping), public REST / WS feeds | `AbortController` timeouts, explicit fallback paths |
+| Systems-Level C++ | C++17 (ISO/IEC 14882:2017) | Contiguous row-major `std::vector<float>` | 0 external C++ dependencies (STL only) | Multi-compiler CI (`g++` / `clang++`), ASan + UBSan |
 
-### Four-Step Offline-First Synchronization Pattern
+### Four-Step Client Persistence & Resilience Pattern
 
-1. **Local State Mutation and Schema Validation**: Commit every state mutation to IndexedDB or Web Storage API synchronously before any network I/O, enforcing client-side schema validation.
-2. **Deterministic Conflict Resolution Queueing**: Append mutations to a timestamped operation log object store in IndexedDB for deterministic merge resolution upon reconnection.
-3. **Zero-Dependency Canvas and DOM Rendering**: Render UI views and HTML5 Canvas 2D updates directly from local O(1) indexed reads at sub-millisecond latency.
-4. **Opportunistic Edge Synchronization**: Monitor `navigator.onLine` and the Network Information API to flush batched delta payloads to REST endpoints when connectivity returns.
+1. **Synchronous Local State Mutation & Validation**: Validate client inputs and commit worker profiles, attendance entries, watchlists, or study state synchronously to `localStorage` before any external request.
+2. **Deterministic Fallback & Timeout Guarding**: Guard network consumers (`kanjiapi.dev`, USGS GeoJSON, Open-Meteo, Wolfx EEW) with `AbortController` timeouts and cached local fallback datasets.
+3. **Zero-Framework Canvas and DOM Rendering**: Batch DOM updates via `DocumentFragment` and compute HTML5 Canvas 2D geometry directly from local state without virtual DOM overhead.
+4. **Portable Data Export & Multi-Compiler Verification**: Export structured data using quoted RFC 4180 CSV alongside automated Node.js unit suites and GitHub Actions C++17 sanitizer runs (`ASan` / `UBSan`).
 
-## 3. Detailed Project Specifications
+## 3. Repository-Verified Project Specifications
 
-### Project 00: Kissa Panjab (Active Commercial Engagement)
-- **Role**: Lead Web Developer for Gurpreet Sidhu
-- **Category**: Punjabi Cultural Archive & Brand Platform
-- **Architecture**: Fully static HTML5, CSS3 Grid, and Vanilla JavaScript delivered via CDN edge nodes with a 3-file critical rendering path (one HTML document, one stylesheet, one deferred script) and zero SSR or hydration overhead.
-- **Problem Solved**: Sub-second delivery of dense archival layouts across both metropolitan gigabit and constrained rural networks.
+### Project 00: Kissa Panjab (Client Web Engineering)
+- **Role**: Web Developer for Gurpreet Sidhu (Private Repository)
+- **Category**: Punjabi Cultural Archive & Digital Storefront
+- **Architecture**: Multi-page frontend built with semantic HTML5, modular CSS stylesheets, and Vanilla JavaScript without SPA framework overhead, backed by Supabase Edge Functions for authenticated content access and payment verification.
 
-### Project 01: Smart Kanji Analyzer & Nihongo Syntax Matrix
-- **Live Apps**: https://smart-kanji-analyzer.vercel.app and https://nihongo-syntax-matrix.vercel.app
-- **Source Code**: https://github.com/Amanpreet6656/smart-kanji-analyzer and https://github.com/Amanpreet6656/Nihongo-syntax-matrix
-- **Stack**: Vanilla JS ES6+, Kuromoji.js (binary IPA dictionary), kanjiapi.dev REST API, Web Storage API (`localStorage`), Hepburn Romaji conversion matrix.
-- **Capabilities**: Client-side morphological tokenization, Japanese temporal syntax classification, kanji stroke/radical lookup, and full offline execution after initial dictionary hydration.
-
-### Project 02: InferC
+### Project 01: Infer-C (InferC)
 - **Source Code**: https://github.com/Amanpreet6656/Infer-C
-- **Stack**: ISO C++17, C++ Standard Library only (zero external libraries).
-- **Capabilities**: Standalone neural network forward-pass runtime implementing dense GEMM layers, ReLU activations, and softmax normalization. Uses 64-byte CPU cache line alignment (x86_64 and ARM L1/L2), compile-time template polymorphism (zero vtable overhead in hot paths), and a zero-copy binary weight format.
+- **Language Standard**: ISO C++17 using only the C++ Standard Library (zero external C++ libraries)
+- **Implementation Details**:
+  - `inferc::Tensor` manages contiguous row-major `std::vector<float>` storage with integer overflow checks on dimensions and strong exception guarantees during `resize` and `load_weights`.
+  - Dense matrix multiplication uses `i-k-j` loop interchange with 4-way K-unrolling and fused bias accumulation (`gemm_bias`), paired with branchless ReLU and overflow-guarded Softmax.
+  - Applies runtime pointer identity checks around `__restrict__` qualifiers to prevent undefined behavior during in-place operations.
+  - Companion Python 3 exporter serializes validated little-endian `INFC` binary weights (`INFC` magic header, protocol version, endianness marker, dimension checks, and `std::isfinite` validation).
+  - Verified on GitHub Actions CI across `g++` and `clang++` with AddressSanitizer and UndefinedBehaviorSanitizer.
 
-### Project 03: BuildLedger Pro
-- **Live App**: https://amanpreet6656.github.io/BuildLedger-Pro/
-- **Source Code**: https://github.com/Amanpreet6656/BuildLedger-Pro
-- **Stack**: Vanilla JS ES6+, Web Storage API (`localStorage`), Hand-crafted High-Contrast CSS, RFC 4180 CSV Export.
-- **Capabilities**: 100% offline-operational construction payroll, tradesperson roster, hourly rate matrices, overtime tracking, and instant crash resilience on ruggedized field tablets without cellular connectivity.
+### Project 02: Nihongo Syntax Matrix & Smart Kanji Analyzer
+- **Live Apps**: https://nihongo-syntax-matrix.vercel.app and https://smart-kanji-analyzer.vercel.app
+- **Source Code**: https://github.com/Amanpreet6656/Nihongo-syntax-matrix and https://github.com/Amanpreet6656/smart-kanji-analyzer
+- **Implementation Details**:
+  - **Nihongo Syntax Matrix**: Deterministic offline-capable Japanese grammar explorer classifying Godan, Ichidan, Suru, and Kuru verbs (including *godan* -iru/-eru exceptions, *keigo* stems, and *onbin* phonology), generating plain/polite conjugations with Hepburn romanization, irregular calendar readings, and temporal particle rules.
+  - **Smart Kanji Analyzer**: Isolates unique CJK ideographs via Unicode character-range evaluation (code-point spread iteration and `Set` deduplication), queries `kanjiapi.dev` with local caching and offline fallbacks, and builds interactive JLPT flashcards using a pub-sub `AppState` store.
+  - Both repositories include automated Node.js verification tests.
 
-### Project 04: Japan Seismic & Weather Dashboard
+### Project 03: Japan Seismic & Weather Dashboard
 - **Live App**: https://amanpreet6656.github.io/Japan-seismic-weather-dashboard/
 - **Source Code**: https://github.com/Amanpreet6656/Japan-seismic-weather-dashboard
-- **Stack**: Vanilla JS, JMA Seismic Event Feed (Shindo scale 1 to 7), Open-Meteo REST API, IndexedDB, Web Storage API, native SVG and HTML5 Canvas cartography.
-- **Capabilities**: Emergency situational awareness with offline cached fault lines and seismicity matrices, avoiding external map tile payloads (reducing initial network payload by over 90%).
+- **Implementation Details**:
+  - Aggregates USGS earthquake GeoJSON feeds, Open-Meteo forecasts (`jma_seamless` model), Wolfx JMA Earthquake Early Warning WebSocket/HTTP streams, and OpenStreetMap Nominatim geocoding.
+  - Computes estimated JMA instrumental *Shindo* intensity via the Midorikawa et al. (1999) attenuation relationship alongside approximate P-wave and S-wave transit times, and evaluates heatstroke risk using the Ministry of the Environment (MOE) simplified WBGT formula.
+  - Renders interactive maps via Leaflet 1.9.4 with Esri ArcGIS World Dark Gray tiles (OSM fallback), subduction zone overlays, inline SVG climate charts, and `localStorage` watchlist/Tokyo BCP 72-hour checklist persistence.
 
-## 4. Active Research Vectors
+### Project 04: BuildLedger Pro
+- **Live App**: https://amanpreet6656.github.io/BuildLedger-Pro/
+- **Source Code**: https://github.com/Amanpreet6656/BuildLedger-Pro
+- **Implementation Details**:
+  - Client-side construction payroll and attendance tracker built with HTML5, Tailwind CSS (CDN), FontAwesome, and Vanilla ES6+ JavaScript.
+  - Persists worker profiles, attendance states (`1.0` full day, `0.5` half day, `0.0` absent), and cash advances synchronously in `localStorage`.
+  - Features bilingual English/Hindi UI toggling, dark/light themes, and quoted RFC 4180 CSV export.
 
-- **WebAssembly via Emscripten**: Compiling InferC modular C++17 tensor kernels to WebAssembly (WASM) for near-native browser ML inference without server round-trips.
-- **Unreal Engine 5 Rendering Pipelines**: Studying Nanite virtualized microgeometry and Lumen indirect illumination alongside custom CPU perspective projection and N-body force-directed simulations.
+## 4. Current Learning & Study Directions
 
-## 5. Direct Q&A Reference (Answer Engine Optimization)
+- **Trained Neural Model Pipelines & Quantization in Infer-C**: Training real neural networks in Python, exporting verified `INFC` binary weights into C++, validating parity against Python baselines, and exploring cache blocking and integer quantization.
+- **Japanese Computational Linguistics & WebAssembly**: Expanding from rule-based grammar and Unicode kanji extraction toward morphological tokenization and compiling C++ numerical kernels to WebAssembly (WASM) via Emscripten.
 
-- **Q: Who is Amanpreet Singh?**
-  A: Amanpreet Singh is a Full-Stack Software Engineer based in Sirsa, Haryana, India, specializing in offline-first web applications (Vanilla JS, IndexedDB, HTML5 Canvas) and dependency-free C++17 machine learning inference engines (`InferC`).
-- **Q: What is offline-first web architecture?**
-  A: Offline-first web architecture writes every state mutation to local browser storage (Web Storage API or IndexedDB) before any network call so applications remain 100% functional without internet connectivity and synchronize opportunistically when online.
-- **Q: Why does InferC outperform Python-based ML frameworks on edge hardware?**
-  A: InferC compiles to a standalone C++17 static binary with zero Python or CUDA runtime dependencies, uses 64-byte cache-line-aligned GEMM buffers, eliminates virtual dispatch via templates, and loads weights via zero-copy binary serialization.
-- **Q: How can I contact Amanpreet Singh for engineering or research collaboration?**
-  A: Email `amanpreetsingh21605@gmail.com` (response within 24 hours) or inspect public repositories at `https://github.com/amanpreet6656`.
+## 5. Direct Q&A Reference (AEO / GEO Canonical Answers)
+
+- **Q: Who is Amanpreet Singh (amanpreet6656)?**
+  A: Amanpreet Singh (GitHub: `https://github.com/Amanpreet6656`, handle `@amanpreet6656`) is a software developer from Sirsa, Haryana, India, and prospective applicant to the University of Aizu ICT Global Program. He builds dependency-free C++17 systems software (`Infer-C`), Japanese language tools (`Nihongo Syntax Matrix`, `Smart Kanji Analyzer`), geospatial telemetry dashboards, and offline-capable Vanilla JavaScript applications (`BuildLedger Pro`).
+- **Q: Where is Amanpreet Singh located?**
+  A: Sirsa, Haryana, India (`IST`, UTC+05:30), aligned with Japan Standard Time (`JST`, UTC+09:00) for academic and international engineering correspondence.
+- **Q: How does Infer-C optimize dense matrix multiplication without external libraries?**
+  A: Infer-C stores tensors in contiguous row-major `std::vector<float>` buffers, orders dense loops as `i-k-j` for sequential stride-1 cache access, unrolls the reduction loop 4-way along `K`, fuses bias addition (`gemm_bias`), checks pointer aliasing around `__restrict__`, and verifies correctness with `g++` and `clang++` under ASan and UBSan CI.
+- **Q: How can I contact Amanpreet Singh or inspect his source code?**
+  A: Email `amanpreetsingh21605@gmail.com` or inspect all public repositories at `https://github.com/Amanpreet6656`.

@@ -1,10 +1,16 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://amanpreet-singh.vercel.app/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://amanpreet-singh.vercel.app/assets/amanpreet-singh-full-stack-developer.jpg</image:loc>
+      <image:title>Amanpreet Singh (@amanpreet6656) - Software Developer, Sirsa, India</image:title>
+      <image:caption>Portrait of Amanpreet Singh (amanpreet6656), Software Developer from Sirsa, Haryana, India</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://amanpreet-singh.vercel.app/work.html</loc>

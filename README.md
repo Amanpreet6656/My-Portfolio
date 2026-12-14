@@ -1,64 +1,47 @@
-# Amanpreet Singh | Portfolio Architecture
+# Amanpreet Singh (`@amanpreet6656`) | Engineering Portfolio
 
-An information-dense digital portfolio built with semantic HTML5, modern CSS3 (Custom Properties & Grid), and Vanilla ES6+ JavaScript, without heavy SPA frontend frameworks (such as React or Vue) or bundler pipelines.
+Official portfolio of **Amanpreet Singh** (`amanpreet6656`), a software developer based in Sirsa, Haryana, India, and prospective applicant to the University of Aizu ICT Global Program. Built with semantic HTML5, modern CSS3 (Custom Properties, Grid, and Flexbox), and Vanilla ES6+ JavaScript without heavy SPA frameworks or bundler pipelines.
 
-The design language is brutalist, rectilinear, and strictly avoids decorative purple gradients, pill buttons, and scroll-jacking.
-
----
-
-## Architectural Principles
-
-### 1. Framework-Free UI Structure
-The user interface avoids virtual DOM diffing engines and runtime component wrappers. Layouts use native CSS Grid and Flexbox for immediate rendering and low memory overhead.
-
-### 2. Purposeful Motion Choreography (GSAP & Anime.js)
-Motion libraries are used strictly for entrance choreography:
-* **Anime.js:** Drives staggered navigation arrivals and header reveals during initial page load (`easeOutQuad` and `easeOutCubic`).
-* **GSAP & ScrollTrigger (`ScrollScatterEngine`):** Animates spatial card entrances using `force3D: true` (`translate3d`) and `power3.out` curves.
-* **Clean Post-Tween State:** `clearProps: 'transform,opacity'` removes inline styles after completion.
-* **Accessibility:** Honors `prefers-reduced-motion: reduce`, bypassing motion when static presentation is requested.
-
-### 3. Native Scroll Integrity vs. Anti-Gravity Canvas
-Viewport scrolling remains 100% native and unmodified. The **Anti-Gravity Engine** runs independently on a background `<canvas>`:
-* **Isolated HTML5 Canvas Simulation:** Computes 2D particle dynamics from classical mechanics without external physics libraries:
-  * **Coulomb Repulsion:** Pointer interactions apply an inverse-square repulsion field ($F_e = \frac{k_e}{r^2 + \epsilon}$) with a softening parameter ($\epsilon = 256.0$) to avoid division-by-zero singularities.
-  * **Hooke's Law Spring Restoration:** Nodes return toward floating lattice anchors via linear elastic springs ($F_s = -k_s \cdot \Delta x$).
-  * **Euler-Cromer Numerical Integration:** Updates follow symplectic Euler-Cromer steps ($v_{t+\Delta t} = (v_t + a \cdot \Delta t) \cdot \gamma$, $x_{t+\Delta t} = x_t + v_{t+\Delta t} \cdot \Delta t$).
-  * **Kinematic Boundaries:** Soft deceleration margins (`24px`) and elastic restitution ($e = 0.78$) contain nodes cleanly within the canvas.
-* **Lifecycle Management:** An `IntersectionObserver` pauses the `requestAnimationFrame` loop when the hero canvas leaves the viewport.
-
-### 4. Local State & Multi-Page Partitioning
-* Persists theme selection via the Web Storage API (`localStorage`).
-* Cleanly separates `Index`, `Work`, `System`, `Contact`, `Privacy`, and `Terms` across static HTML documents.
+Live Site: https://amanpreet-singh.vercel.app/
+GitHub: https://github.com/Amanpreet6656
 
 ---
 
-## Technical Stack Breakdown
+## Architectural Highlights
 
-| Layer | Implementation | Purpose |
-| :--- | :--- | :--- |
-| **Document Structure** | Semantic HTML5 | Accessible, static multi-page markup |
-| **Styling & Layout** | CSS3 (Variables, Grid, Flexbox) | High-contrast rectilinear design system |
-| **Application Logic** | Vanilla JavaScript (ES6+) | Theme persistence, routing state, `TextScramble` |
-| **Physics Simulation** | HTML5 Canvas 2D API | Custom 2D particle simulation (Euler-Cromer integration) |
-| **Motion Choreography** | GSAP 3 + Anime.js | Entrance vectors and micro-stagger reveals |
+### 1. Framework-Free Multi-Page Architecture
+- Clean static multi-page structure (`index.html`, `work.html`, `system.html`, `contact.html`, `privacy.html`, `terms.html`) with zero virtual DOM or hydration overhead.
+- Dark and light themes persisted locally via `localStorage` (`ThemeController`).
+- Indian IT Act 2000 and DPDP Act 2023 compliant zero-collection legal pages (`privacy.html`, `terms.html`).
+
+### 2. Custom Canvas Terrain & Motion Choreography
+- **`KineticTerrainEngine` (`main.js`)**: Custom 3D parametric ribbon terrain projection rendered on HTML5 Canvas 2D with pointer ripple physics, theme-reactive palettes, and `IntersectionObserver` / `visibilitychange` lifecycle pausing.
+- **`IntroPrologueEngine`, `SectionRevealEngine` & `PageLoadChoreography`**: Scroll-linked reveal choreography powered by GSAP, ScrollTrigger, and Anime.js with full `prefers-reduced-motion: reduce` support.
+
+### 3. SEO, AEO & GEO Architecture
+- **Knowledge Graph JSON-LD (`@graph`)**: Linked `Person` (`#person`), `Organization` (`#organization`), `WebSite` (`#website`), `ProfilePage`/`CollectionPage`/`TechArticle`/`ContactPage`, `SoftwareSourceCode`, `FAQPage`, `HowTo`, and `BreadcrumbList` schemas.
+- **Geographic & Identity Metadata**: `geo.*` tags for Sirsa, Haryana, India, `rel="me"` verification to `https://github.com/Amanpreet6656`, Open Graph dimensions, and `SpeakableSpecification` selectors.
+- **AI Discovery (`llmstxt.org`)**: Dedicated `llms.txt` and `llms-full.txt` context files alongside `sitemap.xml` (with image sitemap extension) and `robots.txt` explicitly welcoming major search and AI retrieval crawlers.
 
 ---
 
-## Local Development & Deployment
+## Featured Public Repositories
 
-The codebase requires zero build tooling, zero Node.js dependencies, and zero transpilation steps.
+- **[Infer-C](https://github.com/Amanpreet6656/Infer-C)**: Header-only ISO C++17 neural network inference library (`i-k-j` GEMM with 4-way K-unrolling, validated `INFC` binary weights, ASan/UBSan CI).
+- **[Nihongo Syntax Matrix](https://github.com/Amanpreet6656/Nihongo-syntax-matrix)**: Rule-based Japanese verb conjugation, *onbin* phonology, Hepburn romaji, and calendar grammar explorer.
+- **[Smart Kanji Analyzer](https://github.com/Amanpreet6656/smart-kanji-analyzer)**: Client-side Unicode kanji extractor backed by `kanjiapi.dev`, local caching, and JLPT flashcards.
+- **[Japan Seismic & Weather Dashboard](https://github.com/Amanpreet6656/Japan-seismic-weather-dashboard)**: Real-time USGS GeoJSON, Open-Meteo `jma_seamless`, Wolfx EEW, Midorikawa (1999) Shindo, MOE WBGT, and Leaflet GIS mapping.
+- **[BuildLedger Pro](https://github.com/Amanpreet6656/BuildLedger-Pro)**: Bilingual (English/Hindi) offline-capable construction payroll tracker persisted in `localStorage` with RFC 4180 CSV export.
+
+---
+
+## Local Development
 
 ```bash
-# Clone the repository
 git clone https://github.com/Amanpreet6656/My-Portfolio.git
 cd My-Portfolio
-
-# Serve locally via Python 3's built-in HTTP server
-python3 -m http.server 8000
+python -m http.server 8000
 ```
-
-Alternatively, open `index.html` directly in any modern web browser.
 
 ---
 
