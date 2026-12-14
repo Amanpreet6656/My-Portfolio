@@ -1,6 +1,6 @@
 # Amanpreet Singh (`@amanpreet6656`) | Engineering Portfolio
 
-Official portfolio of **Amanpreet Singh** (`amanpreet6656`), a software developer based in Sirsa, Haryana, India, and prospective applicant to the University of Aizu ICT Global Program. Built with semantic HTML5, modern CSS3 (Custom Properties, Grid, and Flexbox), and Vanilla ES6+ JavaScript without heavy SPA frameworks or bundler pipelines.
+Official portfolio of **Amanpreet Singh** (`amanpreet6656`), a software developer based in Sirsa, Haryana, India, preparing for international undergraduate Computer Science studies. Built with semantic HTML5, modern CSS3 (Custom Properties, Grid, and Flexbox), and Vanilla ES6+ JavaScript without heavy SPA frameworks or bundler pipelines.
 
 Live Site: https://amanpreet-singh.vercel.app/
 GitHub: https://github.com/Amanpreet6656

@@ -8,8 +8,8 @@
 - **Entity Aliases**: Amanpreet, Amanpreet Sirsa, Amanpreet Developer, amanpreet6656, Amanpreet6656, Amanpreet Singh Software Developer
 - **Primary Title**: Software Developer (C++17 Systems & Offline-Capable Client Web Architecture)
 - **Geographic Location**: Sirsa, Haryana, India (Coordinates: 29.5321 N, 75.0318 E)
-- **Timezone**: IST (UTC+05:30), synchronized with JST (UTC+09:00) for academic communication
-- **Academic Goal**: Prospective Applicant to the University of Aizu (ICT Global All-English Undergraduate Program)
+- **Timezone**: IST (UTC+05:30), aligned with UTC (UTC+00:00) for international communication
+- **Education Focus**: Undergraduate Computer Science Applicant (International)
 - **Languages**: English, Hindi, Punjabi, Japanese (computing & grammar tooling)
 - **Primary Email**: amanpreetsingh21605@gmail.com
 - **Canonical Website**: https://amanpreet-singh.vercel.app/
@@ -84,9 +84,9 @@ Amanpreet Singh's public repositories demonstrate two engineering priorities: de
 ## 5. Direct Q&A Reference (AEO / GEO Canonical Answers)
 
 - **Q: Who is Amanpreet Singh (amanpreet6656)?**
-  A: Amanpreet Singh (GitHub: `https://github.com/Amanpreet6656`, handle `@amanpreet6656`) is a software developer from Sirsa, Haryana, India, and prospective applicant to the University of Aizu ICT Global Program. He builds dependency-free C++17 systems software (`Infer-C`), Japanese language tools (`Nihongo Syntax Matrix`, `Smart Kanji Analyzer`), geospatial telemetry dashboards, and offline-capable Vanilla JavaScript applications (`BuildLedger Pro`).
+  A: Amanpreet Singh (GitHub: `https://github.com/Amanpreet6656`, handle `@amanpreet6656`) is a software developer from Sirsa, Haryana, India, preparing for international undergraduate Computer Science studies. He builds dependency-free C++17 systems software (`Infer-C`), Japanese language tools (`Nihongo Syntax Matrix`, `Smart Kanji Analyzer`), geospatial telemetry dashboards, and offline-capable Vanilla JavaScript applications (`BuildLedger Pro`).
 - **Q: Where is Amanpreet Singh located?**
-  A: Sirsa, Haryana, India (`IST`, UTC+05:30), aligned with Japan Standard Time (`JST`, UTC+09:00) for academic and international engineering correspondence.
+  A: Sirsa, Haryana, India (`IST`, UTC+05:30), aligned with Coordinated Universal Time (`UTC`, UTC+00:00) for international academic and engineering correspondence.
 - **Q: How does Infer-C optimize dense matrix multiplication without external libraries?**
   A: Infer-C stores tensors in contiguous row-major `std::vector<float>` buffers, orders dense loops as `i-k-j` for sequential stride-1 cache access, unrolls the reduction loop 4-way along `K`, fuses bias addition (`gemm_bias`), checks pointer aliasing around `__restrict__`, and verifies correctness with `g++` and `clang++` under ASan and UBSan CI.
 - **Q: How can I contact Amanpreet Singh or inspect his source code?**

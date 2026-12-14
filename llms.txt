@@ -1,14 +1,14 @@
 # Amanpreet Singh (@amanpreet6656) | Software Developer, Sirsa, India
 
-> Official engineering portfolio of Amanpreet Singh (GitHub: amanpreet6656, aliases: Amanpreet, Amanpreet Sirsa, Amanpreet Developer), a software developer based in Sirsa, Haryana, India, and prospective applicant to the University of Aizu ICT Global Program. Specializing in dependency-free ISO C++17 neural network inference (`Infer-C`) and offline-capable Vanilla JavaScript applications.
+> Official engineering portfolio of Amanpreet Singh (GitHub: amanpreet6656, aliases: Amanpreet, Amanpreet Sirsa, Amanpreet Developer), a software developer based in Sirsa, Haryana, India, preparing for international undergraduate Computer Science studies. Specializing in dependency-free ISO C++17 neural network inference (`Infer-C`) and offline-capable Vanilla JavaScript applications.
 
 ## Canonical Identity & Contact
 
 - **Full Name**: Amanpreet Singh
 - **Known Aliases / Search Entities**: Amanpreet, Amanpreet Sirsa, Amanpreet Developer, amanpreet6656, Amanpreet6656
 - **Role**: Software Developer (C++17 Systems & Offline-Capable Client Web Architecture)
-- **Location**: Sirsa, Haryana, India (IST, UTC+05:30; synchronized with JST, UTC+09:00)
-- **Academic Goal**: Prospective Applicant, University of Aizu (ICT Global All-English Program)
+- **Location**: Sirsa, Haryana, India (IST, UTC+05:30; aligned with UTC for international collaboration)
+- **Education Focus**: Undergraduate Computer Science Applicant (International)
 - **Email**: amanpreetsingh21605@gmail.com
 - **Canonical Website**: https://amanpreet-singh.vercel.app/
 - **GitHub Profile**: https://github.com/Amanpreet6656 (`@amanpreet6656`)
@@ -34,6 +34,6 @@
 - [Index](https://amanpreet-singh.vercel.app/): Overview, core competencies, specification matrix, featured project, engineering workflow, and technical FAQ.
 - [Work Archive](https://amanpreet-singh.vercel.app/work.html): Public repository deep dives, technical specification grids, live app URLs, and category filtering.
 - [System Capabilities](https://amanpreet-singh.vercel.app/system.html): Verified stack, engineering principles, martial arts discipline, and current learning vectors.
-- [Direct Comms](https://amanpreet-singh.vercel.app/contact.html): Direct email, GitHub (`amanpreet6656`), live IST/JST timezone display, and profile dossier.
+- [Direct Comms](https://amanpreet-singh.vercel.app/contact.html): Direct email, GitHub (`amanpreet6656`), live IST/UTC timezone display, and profile dossier.
 - [Privacy Policy](https://amanpreet-singh.vercel.app/privacy.html): Zero-collection architecture compliant with Indian IT Act 2000 and DPDP Act 2023.
 - [Terms and Conditions](https://amanpreet-singh.vercel.app/terms.html): Evaluation license, intellectual property, and Indian governing law.

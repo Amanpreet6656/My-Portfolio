@@ -9,7 +9,7 @@
  * - IntroPrologueEngine: Split-monolith typography + circular iris bloom linked to scroll
  * - SectionRevealEngine: Mask wipes, hairline draws, and scroll-scrubbed process timeline
  * - WorkFilterController: Instant category filtering on work.html
- * - MicroInteractions: Smooth FAQ accordion, live IST/JST clock, and email copy confirmation
+ * - MicroInteractions: Smooth FAQ accordion, live IST/UTC clock, and email copy confirmation
  */
 
 'use strict';
@@ -47,7 +47,6 @@ const ThemeController = (() => {
   }
 
   function applyTheme(theme) {
-    if (document.body.dataset.page === 'legal') return;
     document.documentElement.setAttribute('data-theme', theme);
     const label = document.getElementById('theme-label');
     if (label) label.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
@@ -724,7 +723,7 @@ const PageLoadChoreography = (() => {
   return { init };
 })();
 
-// FAQ accordion, email copy, live IST/JST clocks, and tactile pulses
+// FAQ accordion, email copy, live IST/UTC clocks, and tactile pulses
 const MicroInteractions = (() => {
   function initFaqAccordion() {
     document.querySelectorAll('.faq-item').forEach((details) => {
@@ -816,8 +815,8 @@ const MicroInteractions = (() => {
 
   function initLiveClocks() {
     const istEl = document.getElementById('clock-ist');
-    const jstEl = document.getElementById('clock-jst');
-    if (!istEl && !jstEl) return;
+    const utcEl = document.getElementById('clock-utc');
+    if (!istEl && !utcEl) return;
 
     const update = () => {
       const now = new Date();
@@ -829,9 +828,9 @@ const MicroInteractions = (() => {
           hour12: false
         });
       }
-      if (jstEl) {
-        jstEl.textContent = now.toLocaleTimeString('en-JP', {
-          timeZone: 'Asia/Tokyo',
+      if (utcEl) {
+        utcEl.textContent = now.toLocaleTimeString('en-GB', {
+          timeZone: 'UTC',
           hour: '2-digit',
           minute: '2-digit',
           hour12: false
