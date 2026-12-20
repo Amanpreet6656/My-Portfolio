@@ -30,6 +30,7 @@
   --wordmark-color: rgba(255, 255, 255, 0.05);
   --scrollbar-thumb: #283042;
   --scrollbar-track: #080A0F;
+  /* Raw RGB triplets so JS can build rgba() canvas strokes dynamically. */
   --canvas-primary: 224, 109, 68;
   --canvas-secondary: 218, 224, 236;
 }
@@ -92,6 +93,7 @@ body {
 
 main {
   width: 100%;
+  /* Use clip instead of hidden so position: sticky and GSAP pins keep working. */
   overflow-x: clip;
 }
 
@@ -160,6 +162,7 @@ main {
   right: 0;
   z-index: 1100;
   padding: 0 var(--content-pad);
+  /* Let clicks pass through the outer fixed strip around the centered nav bar. */
   pointer-events: none;
 }
 
@@ -388,6 +391,7 @@ main {
 .horizon-stage {
   position: relative;
   width: 100%;
+  /* svh prevents the pinned hero from resizing as mobile address bars collapse. */
   height: 100svh;
   min-height: 580px;
   overflow: hidden;
@@ -636,6 +640,7 @@ main {
               linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, var(--bg-0) 100%);
 }
 
+/* Ensure the hero stays visible even before JS runs when reduced motion is enabled. */
 @media (prefers-reduced-motion: reduce) {
   .intro-stage { display: none !important; }
   .hero-iris-layer { opacity: 1 !important; clip-path: none !important; transform: none !important; }

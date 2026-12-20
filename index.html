@@ -579,6 +579,7 @@
             </div>
 
             <div class="hero-portrait-card">
+              <!-- Fallback to vector avatar if the portrait photo fails to load -->
               <img src="assets/amanpreet-singh-full-stack-developer.jpg" alt="Amanpreet Singh (amanpreet6656), Software Developer in Sirsa, India" title="Amanpreet Singh | Software Developer (amanpreet6656)" class="hero-profile-img" width="340" height="340" fetchpriority="high" decoding="async" onerror="this.onerror=null; this.src='profile.svg';">
               <div class="hero-telemetry-strip">
                 <div class="hero-tele-item">
@@ -610,6 +611,7 @@
           <span class="marquee-item"><span class="marquee-dot"></span>Offline Web Storage API</span>
           <span class="marquee-item"><span class="marquee-dot"></span>ASan &amp; UBSan Verified</span>
         </div>
+        <!-- Duplicate group keeps the CSS marquee loop seamless at -50% translateX -->
         <div class="marquee-group">
           <span class="marquee-item"><span class="marquee-dot"></span>C++17 Header-Only Inference</span>
           <span class="marquee-item"><span class="marquee-dot"></span>i-k-j Cache-Local GEMM</span>

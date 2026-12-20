@@ -6,6 +6,7 @@ const prefersReducedMotion = () =>
 function triggerPulse(el) {
   if (!el || prefersReducedMotion()) return;
   el.classList.remove('is-pulsing');
+  // Force reflow so rapid clicks restart the CSS keyframe cleanly.
   void el.offsetWidth;
   el.classList.add('is-pulsing');
   setTimeout(() => el.classList.remove('is-pulsing'), 380);
@@ -72,6 +73,7 @@ const NavigationController = (() => {
       });
     }
 
+    // Normalize root path so the Overview nav link stays highlighted on "/".
     const rawPath = window.location.pathname.split('/').pop() || 'index.html';
     const currentPath = rawPath === '' || rawPath === '/' ? 'index.html' : rawPath;
 
@@ -107,6 +109,7 @@ const ScrollProgressController = (() => {
     window.addEventListener(
       'scroll',
       () => {
+        // Coalesce high-frequency scroll events to one transform update per frame.
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(update);
@@ -141,6 +144,7 @@ const KineticTerrainEngine = (() => {
   let themeSecondary = '218, 224, 236';
 
   function syncThemeColors() {
+    // Pull RGB triplets from CSS vars so the canvas follows theme switches automatically.
     const styles = getComputedStyle(document.documentElement);
     themePrimary = styles.getPropertyValue('--canvas-primary').trim() || '224, 109, 68';
     themeSecondary = styles.getPropertyValue('--canvas-secondary').trim() || '218, 224, 236';
@@ -157,6 +161,7 @@ const KineticTerrainEngine = (() => {
 
   function resize() {
     if (!canvas || !canvas.parentElement) return;
+    // Cap DPR at 2 to keep canvas fill rate reasonable on 3x mobile screens.
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
     width = Math.max(1, Math.floor(rect.width));
@@ -177,12 +182,14 @@ const KineticTerrainEngine = (() => {
 
     ctx.clearRect(0, 0, width, height);
     time += 0.015;
+    // Decay pointer energy each frame so ripples settle smoothly.
     pointerEnergy *= 0.96;
 
     const cx = width * 0.5;
     const cy = height * 0.54;
     const focal = Math.min(width, height) * 0.72;
 
+    // Twist the flat terrain into a vortex mid-scroll, then settle it back for the hero.
     const vortexIn = smoothstep(0.18, 0.45, scrollProgress);
     const vortexOut = 1 - smoothstep(0.68, 0.94, scrollProgress);
     const vortexWeight = vortexIn * vortexOut;
@@ -297,6 +304,7 @@ const KineticTerrainEngine = (() => {
     const observer = new MutationObserver(syncThemeColors);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+    // Pause the rAF loop when the hero canvas is scrolled out of view.
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -358,11 +366,13 @@ const IntroPrologueEngine = (() => {
     if (!shell || !introStage || !heroIris) return;
 
     if (prefersReducedMotion() || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      // Never trap users behind the intro overlay if motion is off or a CDN script fails.
       dismissImmediately(introStage, heroIris);
       return;
     }
 
     gsap.registerPlugin(ScrollTrigger);
+    // Avoid pin jumps when mobile browser toolbars show/hide on scroll.
     ScrollTrigger.config({ ignoreMobileResize: true });
     KineticTerrainEngine.setProgress(0);
 
@@ -526,6 +536,7 @@ const SectionRevealEngine = (() => {
         duration: 0.65,
         stagger: 0.06,
         ease: 'power3.out',
+        // Clear inline styles after reveal so CSS hover transforms still work.
         clearProps: 'transform,opacity,clipPath'
       };
 
@@ -615,6 +626,7 @@ const SectionRevealEngine = (() => {
         });
       });
 
+      // Recalculate trigger offsets after webfonts swap in and shift line heights.
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
       }
@@ -744,6 +756,7 @@ const MicroInteractions = (() => {
         }
 
         if (!copied) {
+          // Fallback for restricted webviews or non-HTTPS origins where Clipboard API throws.
           try {
             const tmp = document.createElement('textarea');
             tmp.value = email;
@@ -801,6 +814,7 @@ const MicroInteractions = (() => {
     };
 
     update();
+    // 30s tick is enough since we only render hours and minutes.
     setInterval(update, 30000);
   }
 
