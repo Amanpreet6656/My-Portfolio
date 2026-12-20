@@ -1,5 +1,3 @@
-/* Amanpreet Singh - Editorial Systems Portfolio Stylesheet */
-
 *,
 *::before,
 *::after {
@@ -10,7 +8,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 70-20-10 soothing color tokens: 70% canvas, 20% surfaces, 10% action accent */
 :root,
 [data-theme="dark"] {
   --bg-0: #080A0F;
@@ -110,7 +107,6 @@ main {
 }
 ::selection { background: var(--accent); color: #FFFFFF; }
 
-/* Scroll progress rail */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
@@ -156,10 +152,6 @@ main {
   width: 14px;
   height: 14px;
 }
-
-/* ============================================================
-   FLOATING ARCHITECTURAL HEADER (landdding.design pattern)
-   ============================================================ */
 
 .site-nav {
   position: fixed;
@@ -387,10 +379,6 @@ main {
 
 .mobile-nav-link:hover { color: var(--accent); padding-left: 8px; }
 
-/* ============================================================
-   3D KINETIC HORIZON DIVE & SCROLL-LINKED IRIS OPENING
-   ============================================================ */
-
 .horizon-shell {
   position: relative;
   width: 100%;
@@ -416,7 +404,6 @@ main {
   z-index: 1;
 }
 
-/* Intro layer: monumental split typography over live 3D geodesic lattice */
 .intro-stage {
   position: absolute;
   inset: 0;
@@ -631,7 +618,6 @@ main {
   background: var(--bg-2);
 }
 
-/* Circular iris Hero layer that blooms open out of the 3D core */
 .hero-iris-layer {
   position: relative;
   z-index: 4;
@@ -654,10 +640,6 @@ main {
   .intro-stage { display: none !important; }
   .hero-iris-layer { opacity: 1 !important; clip-path: none !important; transform: none !important; }
 }
-
-/* ============================================================
-   HERO CONTENT (Asymmetric Editorial Split)
-   ============================================================ */
 
 .hero-inner {
   width: 100%;
@@ -768,10 +750,6 @@ main {
   color: var(--fg-2);
 }
 
-/* ============================================================
-   KINETIC CAPABILITIES MARQUEE RIBBON
-   ============================================================ */
-
 .marquee-band {
   width: 100%;
   border-top: 1px solid var(--border);
@@ -822,10 +800,6 @@ main {
   border-radius: 1px;
   background: var(--accent);
 }
-
-/* ============================================================
-   SHARED BUTTONS & CARDS
-   ============================================================ */
 
 .btn-primary {
   display: inline-flex;
@@ -909,10 +883,6 @@ main {
   padding: 2.25rem;
 }
 
-/* ============================================================
-   SECTIONS, ASYMMETRIC BENTO & VISUAL CASE CARDS
-   ============================================================ */
-
 .section {
   width: 100%;
   max-width: var(--content-max);
@@ -957,7 +927,6 @@ main {
   background: var(--border);
 }
 
-/* Asymmetric 2+1 Bento Grid for Competencies */
 .bento-competencies {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
@@ -1061,7 +1030,6 @@ ul.featured-stack {
   gap: 0.45rem;
 }
 
-/* Flagship showcase with architectural diagram panel */
 .flagship-panel {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1166,7 +1134,6 @@ ul.featured-stack {
 .featured-role { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--fg-1); margin-top: 0.35rem; margin-bottom: 1rem; }
 .featured-desc { font-family: var(--font-sans); font-size: 15px; color: var(--fg-2); line-height: 1.7; margin-bottom: 0.9rem; }
 
-/* 2x2 Visual Case Study Grid */
 .showcase-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1226,7 +1193,6 @@ ul.featured-stack {
   line-height: 1.6;
 }
 
-/* Sticky Two-Column Engineering Timeline */
 .process-split {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -1323,7 +1289,6 @@ ul.featured-stack {
   margin-bottom: 0.3rem;
 }
 
-/* Content meta */
 .content-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1347,7 +1312,6 @@ ul.featured-stack {
 .content-author::before { content: "AUTHOR: "; color: var(--fg-3); font-weight: 700; }
 .content-updated::before { content: "UPDATED: "; color: var(--fg-3); font-weight: 700; }
 
-/* Matrix table */
 .subsection-heading {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1392,7 +1356,6 @@ ul.featured-stack {
 .arch-table tbody tr { transition: background-color 0.16s ease; }
 .arch-table tbody tr:hover { background: var(--bg-2); }
 
-/* FAQ accordion with CSS Grid row animation */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -1459,7 +1422,6 @@ ul.featured-stack {
   border-bottom: 1px solid var(--accent);
 }
 
-/* Subpages Hero & Architectural Headers */
 .page-header {
   position: relative;
   width: 100%;
@@ -1515,7 +1477,6 @@ ul.featured-stack {
 .subpage-metric-val { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--fg-0); letter-spacing: -0.02em; }
 .subpage-metric-lbl { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-3); letter-spacing: 0.06em; text-transform: uppercase; }
 
-/* Filter bar on work.html */
 .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
 .filter-btn {
   min-height: 38px;
@@ -1534,7 +1495,6 @@ ul.featured-stack {
 .filter-btn:hover { color: var(--fg-0); border-color: var(--border-strong); }
 .filter-btn.is-active { color: #FFFFFF; background: var(--accent); border-color: var(--accent); }
 
-/* Redesigned Case Study Cards (work.html) */
 .case-studies-stack {
   display: flex;
   flex-direction: column;
@@ -1641,7 +1601,6 @@ ul.featured-stack {
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .project-actions { display: flex; gap: 0.65rem; margin-top: 0.5rem; flex-wrap: wrap; }
 
-/* Redesigned System Stack Bento & Research Vectors (system.html) */
 .stack-bento {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1727,7 +1686,6 @@ ul.featured-stack {
 .research-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--fg-0); }
 .research-card p { font-family: var(--font-sans); font-size: 14.5px; color: var(--fg-2); line-height: 1.7; }
 
-/* Redesigned Contact Split Hub (contact.html) */
 .contact-split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1793,16 +1751,11 @@ ul.featured-stack {
 .dossier-val { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--fg-0); }
 .dossier-sub { font-family: var(--font-sans); font-size: 13px; color: var(--fg-2); margin-top: 2px; }
 
-/* Technical definitions & authority links */
 .term-def { text-decoration: underline dotted var(--fg-3); text-underline-offset: 3px; cursor: help; color: var(--fg-0); font-style: normal; position: relative; isolation: isolate; }
 .term-def::after { content: attr(title); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 280px; padding: 0.75rem 0.9rem; background: var(--bg-3); color: var(--fg-0); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); font-family: var(--font-sans); font-size: 12px; line-height: 1.55; text-align: left; white-space: normal; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 100; }
 .term-def:hover::after, .term-def:focus-visible::after { opacity: 1; }
 .authority-link { color: var(--fg-0); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; transition: color 0.16s ease, text-decoration-color 0.16s ease; }
 .authority-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-/* ============================================================
-   SIGNATURE FOOTER (footer.design benchmark)
-   ============================================================ */
 
 .site-footer {
   width: 100%;
@@ -1924,7 +1877,6 @@ ul.featured-stack {
   padding-top: 0.5rem;
 }
 
-/* Legal pages follow active dark/light theme tokens */
 .legal-content { max-width: 780px; margin: 0 auto; padding: calc(var(--nav-height) + 3.5rem) var(--content-pad) 4.5rem; }
 .legal-content h1 { font-family: var(--font-display); font-size: clamp(26px, 4vw, 34px); font-weight: 800; color: var(--fg-0); margin-bottom: 0.5rem; }
 .legal-date { font-family: var(--font-mono); font-size: 11px; color: var(--fg-3); margin-bottom: 2rem; display: block; }
@@ -1934,10 +1886,6 @@ ul.featured-stack {
 .legal-content li { margin-bottom: 0.45rem; }
 .legal-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .legal-content a:hover { color: var(--accent-hover); }
-
-/* ============================================================
-   RESPONSIVE BREAKPOINTS (MOBILE VERIFIED AT 375PX)
-   ============================================================ */
 
 @media (max-width: 940px) {
   .horizon-stage { height: auto; min-height: 100svh; }

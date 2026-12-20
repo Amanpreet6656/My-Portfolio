@@ -1,17 +1,3 @@
-/**
- * Amanpreet Singh | Editorial Systems Portfolio Engine
- *
- * Subsystems:
- * - ThemeController: Dark/light mode persistence and pulse feedback
- * - NavigationController: Active route state and accessible mobile drawer
- * - ScrollProgressController: Top viewport reading progress indicator
- * - Horizon3DEngine: Custom 3D geodesic sphere projection + scroll-linked Z-axis depth dive
- * - IntroPrologueEngine: Split-monolith typography + circular iris bloom linked to scroll
- * - SectionRevealEngine: Mask wipes, hairline draws, and scroll-scrubbed process timeline
- * - WorkFilterController: Instant category filtering on work.html
- * - MicroInteractions: Smooth FAQ accordion, live IST/UTC clock, and email copy confirmation
- */
-
 'use strict';
 
 const prefersReducedMotion = () =>
@@ -25,7 +11,6 @@ function triggerPulse(el) {
   setTimeout(() => el.classList.remove('is-pulsing'), 380);
 }
 
-// Theme controller: dark/light mode persistence
 const ThemeController = (() => {
   const STORAGE_KEY = 'portfolio-theme-v6';
 
@@ -55,7 +40,6 @@ const ThemeController = (() => {
   return { init };
 })();
 
-// Navigation controller: active route tracking and mobile drawer
 const NavigationController = (() => {
   function init() {
     const menuBtn = document.getElementById('nav-menu-toggle');
@@ -104,7 +88,6 @@ const NavigationController = (() => {
   return { init };
 })();
 
-// Top reading progress indicator
 const ScrollProgressController = (() => {
   let fillEl = null;
   let ticking = false;
@@ -138,7 +121,6 @@ const ScrollProgressController = (() => {
   return { init };
 })();
 
-// Custom 3D Organic Topographic Spline Terrain & Curl-Ribbon Engine (zero basic shapes)
 const KineticTerrainEngine = (() => {
   let canvas;
   let ctx;
@@ -201,7 +183,6 @@ const KineticTerrainEngine = (() => {
     const cy = height * 0.54;
     const focal = Math.min(width, height) * 0.72;
 
-    // Blend smoothly: Act 1 terrain wave -> Act 2 curl-ribbon vortex -> Act 3 calm horizon
     const vortexIn = smoothstep(0.18, 0.45, scrollProgress);
     const vortexOut = 1 - smoothstep(0.68, 0.94, scrollProgress);
     const vortexWeight = vortexIn * vortexOut;
@@ -209,22 +190,20 @@ const KineticTerrainEngine = (() => {
 
     for (let r = 0; r < rows; r++) {
       const vNorm = rows > 1 ? r / (rows - 1) : 0.5;
-      const v = vNorm * 2 - 1; // -1 (near) to +1 (far)
+      const v = vNorm * 2 - 1;
       const isHighlight = r === Math.floor(rows * 0.45) || r === Math.floor(rows * 0.7);
 
       const pts = new Array(cols);
 
       for (let c = 0; c < cols; c++) {
         const uNorm = cols > 1 ? c / (cols - 1) : 0.5;
-        const u = uNorm * 2 - 1; // -1 (left) to +1 (right)
+        const u = uNorm * 2 - 1;
 
-        // Interactive cursor wave crest
         const dx = u - pointerX;
         const dy = v - pointerY;
         const distSq = dx * dx + dy * dy;
         const ripple = pointerEnergy * Math.exp(-distSq * 4.5) * Math.sin(Math.sqrt(distSq) * 9 - time * 3.5) * 0.24;
 
-        // 1. Multi-octave topographic ridge wave
         const waveY =
           0.22 * Math.sin(u * 2.9 + time) * Math.cos(v * 2.1 - time * 0.65) +
           0.1 * Math.sin(u * 5.2 - time * 1.15 + v * 1.8) +
@@ -234,14 +213,12 @@ const KineticTerrainEngine = (() => {
         const terrainY = 0.22 + v * 0.16 + waveY * (1 - settleWeight * 0.45);
         const terrainZ = 1.75 + v * 0.85 + settleWeight * 0.35;
 
-        // 2. Flowing organic curl-ribbon filaments (Act 2)
         const twist = u * 2.4 + v * 1.6 + time * 0.55 + scrollProgress * 4.2;
         const radius = 0.36 + 0.52 * vNorm + 0.16 * Math.sin(u * 2.7 - time * 0.8);
         const curlX = Math.sin(twist) * radius * 1.38;
         const curlY = u * 0.52 + 0.34 * Math.cos(twist * 1.4 + v * 2.2);
         const curlZ = 1.72 + Math.cos(twist) * radius * 0.62;
 
-        // Interpolate smoothly between terrain and curl vortex
         const x3d = terrainX + (curlX - terrainX) * vortexWeight;
         const y3d = terrainY + (curlY - terrainY) * vortexWeight;
         const z3d = Math.max(0.55, terrainZ + (curlZ - terrainZ) * vortexWeight);
@@ -258,7 +235,6 @@ const KineticTerrainEngine = (() => {
         : `rgba(${themeSecondary}, ${depthAlpha})`;
       ctx.lineWidth = isHighlight ? 1.5 : 1.05;
 
-      // Draw continuous smooth quadratic spline curve
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let c = 1; c < cols - 1; c++) {
@@ -340,7 +316,6 @@ const KineticTerrainEngine = (() => {
   return { init, setProgress };
 })();
 
-// Extended 3-Act Intro Sequence + Liquid Sine-Wave Curtain Reveal
 const IntroPrologueEngine = (() => {
   function buildWavePolygon(waveT) {
     if (waveT <= 0) return 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)';
@@ -391,7 +366,6 @@ const IntroPrologueEngine = (() => {
     ScrollTrigger.config({ ignoreMobileResize: true });
     KineticTerrainEngine.setProgress(0);
 
-    // Phase A: Initial Load Entrance
     gsap
       .timeline({ defaults: { ease: 'power4.out' } })
       .from('.intro-top-meta', { y: -12, opacity: 0, duration: 0.55 }, 0.1)
@@ -422,7 +396,6 @@ const IntroPrologueEngine = (() => {
     if (beatB) gsap.set(beatB, { y: 34, opacity: 0, filter: 'blur(6px)' });
     if (heroItems.length > 0) gsap.set(heroItems, { y: 22, opacity: 0.25 });
 
-    // Phase B: Extended 3-Act Scroll Journey
     const scrollTl = gsap.timeline({
       scrollTrigger: {
         trigger: shell,
@@ -436,13 +409,11 @@ const IntroPrologueEngine = (() => {
           const p = self.progress;
           KineticTerrainEngine.setProgress(p);
 
-          // Update active chapter indicator
           const activeChap = p < 0.34 ? '1' : p < 0.72 ? '2' : '3';
           chapterItems.forEach((item) => {
             item.classList.toggle('is-active', item.getAttribute('data-chapter') === activeChap);
           });
 
-          // Liquid wave polygon sweep during Act 3 (0.70 -> 0.96)
           const waveT = Math.max(0, Math.min(1, (p - 0.7) / 0.26));
           heroIris.style.opacity = waveT > 0 ? String(Math.min(1, waveT * 2.5)) : '0';
           heroIris.style.clipPath = p >= 0.97 ? 'none' : buildWavePolygon(waveT);
@@ -459,7 +430,6 @@ const IntroPrologueEngine = (() => {
       }
     });
 
-    // Act 1 exit (0.0 -> 0.26)
     if (wordTop) {
       scrollTl.to(wordTop, { xPercent: -18, y: -42, opacity: 0, filter: 'blur(4px)', ease: 'power2.inOut', duration: 0.26 }, 0);
     }
@@ -470,26 +440,22 @@ const IntroPrologueEngine = (() => {
       scrollTl.to(introSub, { y: 16, opacity: 0, duration: 0.18 }, 0);
     }
 
-    // Act 2 Beat A: Bare-Metal C++17 (0.24 -> 0.52)
     if (beatA) {
       scrollTl
         .to(beatA, { y: 0, opacity: 1, filter: 'blur(0px)', ease: 'power3.out', duration: 0.12 }, 0.24)
         .to(beatA, { y: -32, opacity: 0, filter: 'blur(6px)', ease: 'power2.in', duration: 0.1 }, 0.44);
     }
 
-    // Act 2 Beat B: Offline-First Web (0.48 -> 0.74)
     if (beatB) {
       scrollTl
         .to(beatB, { y: 0, opacity: 1, filter: 'blur(0px)', ease: 'power3.out', duration: 0.12 }, 0.48)
         .to(beatB, { y: -32, opacity: 0, filter: 'blur(6px)', ease: 'power2.in', duration: 0.1 }, 0.66);
     }
 
-    // Clear intro header/dock smoothly before wave sweep
     if (introMeta || introDock) {
       scrollTl.to([introMeta, introDock].filter(Boolean), { opacity: 0, duration: 0.12 }, 0.68);
     }
 
-    // Act 3 Hero settle behind rising wave curtain (0.72 -> 1.0)
     scrollTl.to(heroIris, { scale: 1, ease: 'power2.out', duration: 0.28 }, 0.72);
 
     if (heroItems.length > 0) {
@@ -518,7 +484,6 @@ const IntroPrologueEngine = (() => {
   return { init };
 })();
 
-// Section reveal engine: mask wipes, dividers, and scroll-scrubbed process timeline
 const SectionRevealEngine = (() => {
   function isAboveTheFold(el) {
     if (!el) return false;
@@ -660,7 +625,6 @@ const SectionRevealEngine = (() => {
   return { init };
 })();
 
-// Work archive category filters
 const WorkFilterController = (() => {
   function init() {
     const buttons = document.querySelectorAll('.filter-btn');
@@ -699,7 +663,6 @@ const WorkFilterController = (() => {
   return { init };
 })();
 
-// Page load choreography for subpages
 const PageLoadChoreography = (() => {
   function init() {
     if (prefersReducedMotion()) return;
@@ -723,7 +686,6 @@ const PageLoadChoreography = (() => {
   return { init };
 })();
 
-// FAQ accordion, email copy, live IST/UTC clocks, and tactile pulses
 const MicroInteractions = (() => {
   function initFaqAccordion() {
     document.querySelectorAll('.faq-item').forEach((details) => {
@@ -858,7 +820,6 @@ const MicroInteractions = (() => {
   return { init };
 })();
 
-// Runtime bootstrap
 document.addEventListener('DOMContentLoaded', () => {
   ThemeController.init();
   NavigationController.init();
