@@ -47,4 +47,4 @@ python -m http.server 8000
 
 ## License
 
-Copyright (c) 2026 Amanpreet Singh. All rights reserved. Source code is provided for portfolio, demonstration, and academic/technical review purposes only. See [LICENSE](LICENSE) and [terms.html](terms.html) for details.
+MIT — see [LICENSE](LICENSE) for details.
